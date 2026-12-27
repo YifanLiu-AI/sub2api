@@ -42,12 +42,12 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/HomeView.vue'),
     meta: { requiresAuth: false, title: 'Home' }
   },
-  { path: '/home-v2', name: 'HomeV2', component: () => import('@/views/HomeV2.vue'), meta: { requiresAuth: false } },
-  { path: '/home-v3', name: 'HomeV3', component: () => import('@/views/HomeV3.vue'), meta: { requiresAuth: false } },
-  { path: '/home-v4', name: 'HomeV4', component: () => import('@/views/HomeV4.vue'), meta: { requiresAuth: false } },
-  { path: '/home-v5', name: 'HomeV5', component: () => import('@/views/HomeV5.vue'), meta: { requiresAuth: false } },
-  { path: '/home-v6', name: 'HomeV6', component: () => import('@/views/HomeV6.vue'), meta: { requiresAuth: false } },
-  { path: '/home-v7', name: 'HomeV7', component: () => import('@/views/HomeV7.vue'), meta: { requiresAuth: false } },
+  { path: '/home-v2', name: 'HomeV2', redirect: { name: 'Home' }, meta: { requiresAuth: false } },
+  { path: '/home-v3', name: 'HomeV3', redirect: { name: 'Home' }, meta: { requiresAuth: false } },
+  { path: '/home-v4', name: 'HomeV4', redirect: { name: 'Home' }, meta: { requiresAuth: false } },
+  { path: '/home-v5', name: 'HomeV5', redirect: { name: 'Home' }, meta: { requiresAuth: false } },
+  { path: '/home-v6', name: 'HomeV6', redirect: { name: 'Home' }, meta: { requiresAuth: false } },
+  { path: '/home-v7', name: 'HomeV7', redirect: { name: 'Home' }, meta: { requiresAuth: false } },
   {
     path: '/login',
     name: 'Login',

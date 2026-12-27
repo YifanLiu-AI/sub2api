@@ -77,7 +77,7 @@
                   ${{ formatCost(group.actual_cost) }}
                 </td>
                 <td class="py-1.5 text-right text-[#d08770]/80 dark:text-[#d08770]">
-                  ${{ formatCost(group.account_cost) }}
+                  {{ group.account_cost == null ? '—' : '$' + formatCost(group.account_cost) }}
                 </td>
                 <td class="py-1.5 text-right text-neutral-400 dark:text-neutral-500">
                   ${{ formatCost(group.cost) }}
