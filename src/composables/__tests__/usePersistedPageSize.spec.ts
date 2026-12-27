@@ -1,11 +1,18 @@
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { getPersistedPageSize } from '@/composables/usePersistedPageSize'
+import { getPersistedPageSize, setPersistedPageSize } from '@/composables/usePersistedPageSize'
 
 describe('usePersistedPageSize', () => {
   afterEach(() => {
     localStorage.clear()
     delete window.__APP_CONFIG__
+  })
+
+  it('keeps an explicit preference until the configured default changes', () => {
+    setPersistedPageSize(50)
+    expect(getPersistedPageSize()).toBe(50)
+    window.__APP_CONFIG__ = { table_default_page_size: 100 } as any
+    expect(getPersistedPageSize()).toBe(100)
   })
 
   it('uses the system table default instead of stale localStorage state', () => {

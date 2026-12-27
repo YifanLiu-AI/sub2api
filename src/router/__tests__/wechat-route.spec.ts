@@ -62,3 +62,12 @@ describe('router WeChat OAuth route', () => {
     expect(route?.meta.title).toBe('WeChat Payment Callback')
   })
 })
+
+describe('retired home previews', () => {
+  it.each([2, 3, 4, 5, 6, 7])('routes v%i to the shipped homepage', async (version) => {
+    const { default: router } = await import('@/router')
+    const record = router.getRoutes().find(r => r.path === `/home-v${version}`)
+    expect(record?.redirect).toEqual({ name: 'Home' })
+    expect(router.resolve({ name: 'Home' }).path).toBe('/home')
+  })
+})

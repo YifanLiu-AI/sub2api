@@ -144,7 +144,7 @@
                   ${{ formatCost(model.actual_cost) }}
                 </td>
                 <td class="py-1.5 text-right text-[#d08770]/80 dark:text-[#d08770]">
-                  ${{ formatCost(model.account_cost) }}
+                  {{ model.account_cost == null ? '—' : '$' + formatCost(model.account_cost) }}
                 </td>
                 <td class="py-1.5 text-right text-neutral-400 dark:text-neutral-500">
                   ${{ formatCost(model.cost) }}

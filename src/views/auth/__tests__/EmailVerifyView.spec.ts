@@ -304,6 +304,7 @@ describe('EmailVerifyView', () => {
       'register_data',
       JSON.stringify({
         email: 'fresh@example.com',
+        aff_code: 'AFF123',
         password: 'secret-123',
       })
     )

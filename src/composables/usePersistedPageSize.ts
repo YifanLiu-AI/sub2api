@@ -1,11 +1,12 @@
 import { getConfiguredTableDefaultPageSize, normalizeTablePageSize } from '@/utils/tablePreferences'
 
-const STORAGE_KEY = 'table-page-size'
+// Scope preferences to the configured default so older deployments cannot override it.
+const storageKey = () => `table-page-size:v2:${getConfiguredTableDefaultPageSize()}`
 
 export function getPersistedPageSize(fallback = getConfiguredTableDefaultPageSize()): number {
   if (typeof window !== 'undefined') {
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY)
+      const stored = window.localStorage.getItem(storageKey())
       if (stored !== null) {
         const parsed = Number(stored)
         if (Number.isFinite(parsed)) {
@@ -22,7 +23,7 @@ export function getPersistedPageSize(fallback = getConfiguredTableDefaultPageSiz
 export function setPersistedPageSize(size: number): void {
   if (typeof window === 'undefined') return
   try {
-    window.localStorage.setItem(STORAGE_KEY, String(size))
+    window.localStorage.setItem(storageKey(), String(size))
   } catch (error) {
     console.warn('Failed to persist page size:', error)
   }

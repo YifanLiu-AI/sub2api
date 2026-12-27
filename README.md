@@ -1,97 +1,51 @@
-# CCF — AI for students, by students.
+# CCF · Campus, Care, Future
 
-> Fork of [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) · Live at **[api.ccfuck.me](https://api.ccfuck.me)**
+[![Frontend](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml/badge.svg)](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml) [![Vue](https://img.shields.io/badge/Vue-3-40785b)](src/views/HomeView.vue) [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-316798)](tsconfig.json) [![pnpm](https://img.shields.io/badge/pnpm-10.33.0-995606)](pnpm-lock.yaml)
 
-[![Go](https://img.shields.io/badge/Go-1.25-00ADD8?logo=go)](https://golang.org/)
-[![Vue](https://img.shields.io/badge/Vue-3.4+-4FC08D?logo=vue.js)](https://vuejs.org/)
-[![License](https://img.shields.io/badge/License-LGPL%20v3-blue)](LICENSE)
-[![Live](https://img.shields.io/badge/Live-api.ccfuck.me-success)](https://api.ccfuck.me)
+English · [简体中文](README_CN.md) · [日本語](README_JA.md)
 
----
+A student-focused Vue interface based on [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api). Explore the home page, dashboard, usage charts and administration views. The repository contains the web client. A compatible API is a separate service.
 
-## What changed
+![CCF landing page with a graphite background and green-blue headline](assets/screens/after-home.png)
 
-| | Upstream (ShitRouter) | This fork (CCF) |
-|---|---|---|
-| Brand | Sub2API | CCF · Campus · Care · Future |
-| Hero | generic tagline | "AI for students, by students." |
-| Palette | default blue-gray | Nord — `#81a1c1` `#88c0d0` `#a3be8c` |
-| Sidebar / header | opaque dark | glassmorphism + dot-grid backdrop |
-| Cards / tables | solid fills | `backdrop-filter: blur` frosted glass |
-| Theme toggle | — | `document.documentElement.classList.toggle('no-glass')` |
-| Font | system-ui | Space Grotesk (hero), gradient text |
+*Design snapshot from this repository. Service indicators and sample values in the screenshot are illustrative.*
 
----
+## Reproduce the frontend checks
 
-## Home
-
-| Before | After |
-|--------|-------|
-| ![](assets/screens/before-home.png) | ![](assets/screens/after-home.png) |
-
-## Dashboard
-
-| Before | After |
-|--------|-------|
-| ![](assets/screens/before-dashboard.png) | ![](assets/screens/after-dashboard.png) |
-
-## API Keys
-
-| Before | After |
-|--------|-------|
-| ![](assets/screens/before-keys.png) | ![](assets/screens/after-keys.png) |
-
-## Usage
-
-| Before | After |
-|--------|-------|
-| ![](assets/screens/before-usage.png) | ![](assets/screens/after-usage.png) |
-
-## Channel Monitor
-
-| Before | After |
-|--------|-------|
-| ![](assets/screens/before-monitor.png) | ![](assets/screens/after-monitor.png) |
-
-## Profile
-
-| Before | After |
-|--------|-------|
-| ![](assets/screens/before-profile.png) | ![](assets/screens/after-profile.png) |
-
----
-
-## Stack
-
-Go · Gin · Ent · Vue 3 · Vite · Tailwind CSS · PostgreSQL · Redis
-
-## Quick deploy
+Use Node.js 24 and pnpm 10.33.0. If pnpm is missing, install that version in your Node environment with `npm install --global pnpm@10.33.0`. Start in the repository root. Tests run in jsdom with fixtures and require no live service credentials.
 
 ```bash
-# build embedded binary
-cd backend && go build -tags embed -o sub2api ./cmd/server
-
-# ship to VPS
-scp sub2api root@your-vps:/opt/sub2api/current/
-ssh root@your-vps "systemctl restart sub2api"
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm lint:check
+pnpm exec vitest run --maxWorkers=2 --minWorkers=1
+pnpm build
 ```
 
-Config: `/etc/sub2api/sub2api.env` — see `deploy/systemd-release.env.example`.
+A successful build type-checks the application and Vite configuration, then writes `dist/index.html` and hashed files to `dist/assets/`. Vite refreshes `dist/` on rebuild. Keep manually created files elsewhere. Run `pnpm typecheck` for just the type checks or `pnpm test` in watch mode.
 
----
+## Preview a change
 
-## Connect & Support
+Use `pnpm dev` and open the local URL printed by Vite. After building, `pnpm preview --host 127.0.0.1` serves the static bundle without the API server. A real login or live usage data requires a compatible backend you control. The public settings request can fail when working offline.
 
-<p align="center">
-  <img src="assets/wechat-add.png" width="200" alt="WeChat" />
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="assets/wechat-pay.png" width="200" alt="Buy me a coffee" />
-  <br/><br/>
-  <sub>Add me on WeChat &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Buy me a coffee ☕</sub>
-</p>
+| Setting | Default | Purpose |
+|---|---|---|
+| `VITE_DEV_PORT` | `3000` | Development server port on loopback |
+| `VITE_DEV_PROXY_TARGET` | `http://localhost:8080` | Local API service for development |
+| `VITE_API_BASE_URL` | `/api/v1` | Browser API base path at build time |
 
----
+Keep local overrides in the ignored `.env.local` and restart Vite. Values prefixed with `VITE_` may reach the browser. Keep secrets out of them.
 
-All gateway logic from upstream. See [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) for full docs.
+## Find the relevant code
 
-[GNU LGPL v3.0](LICENSE)
+| Change | Start here | Check |
+|---|---|---|
+| Home and navigation | [HomeView](src/views/HomeView.vue) · [Routes](src/router/index.ts) | Old `/home-v2` through `/home-v7` links return to `/home`. |
+| Usage reporting | [Dashboard](src/views/user/DashboardView.vue) · [Charts](src/components/charts/) | A missing account cost displays an em dash. A known zero is still a number. |
+| Tables | [Page size](src/composables/usePersistedPageSize.ts) · [Options](src/utils/tablePreferences.ts) | A change to the configured default starts a new preference. |
+| Language and styling | [Locales](src/i18n/) · [CSS](src/style.css) | Check the title, empty states and long labels in both UI languages. |
+
+For a UI report, include the commit, browser, viewport, locale, reproduction steps and a redacted screenshot. Use short synthetic examples for regression tests. [CI](.github/workflows/frontend.yml) covers linting, component and unit tests, type checks and the static build. It does not deploy services.
+
+## Attribution
+
+The gateway and original UI are from [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api). The inherited documentation states [GNU LGPL v3.0 or later](https://www.gnu.org/licenses/lgpl-3.0.html). Copyright (c) 2026 Wesley Liddick. This checkout has no top-level license file. Confirm the applicable upstream revision and notices before redistributing. [Project contact](assets/wechat-add.png) · [Support](assets/wechat-pay.png).

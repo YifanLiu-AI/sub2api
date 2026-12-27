@@ -120,7 +120,7 @@
                   <span
                     class="text-[#d08770]/80 dark:text-[#d08770]"
                     :title="t('admin.dashboard.accountCost')"
-                    >${{ formatCost(stats.today_account_cost) }}</span
+                    >{{ stats.today_account_cost == null ? '—' : '$' + formatCost(stats.today_account_cost) }}</span
                   >
                   <span class="text-neutral-400 dark:text-neutral-500"> / </span>
                   <span
@@ -156,7 +156,7 @@
                   <span
                     class="text-[#d08770]/80 dark:text-[#d08770]"
                     :title="t('admin.dashboard.accountCost')"
-                    >${{ formatCost(stats.total_account_cost) }}</span
+                    >{{ stats.total_account_cost == null ? '—' : '$' + formatCost(stats.total_account_cost) }}</span
                   >
                   <span class="text-neutral-400 dark:text-neutral-500"> / </span>
                   <span

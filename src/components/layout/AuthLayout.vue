@@ -160,7 +160,7 @@ onMounted(() => {
 }
 
 /* Status boxes */
-.auth-shell :deep(.bg-[#0a1a0e]),
+.auth-shell :deep([class~="bg-[#0a1a0e]"]),
 .auth-shell :deep(.dark\:bg-green-900\/20) {
   background: rgba(52, 211, 153, 0.08) !important;
 }
@@ -171,7 +171,7 @@ onMounted(() => {
   color: #34d399 !important;
 }
 
-.auth-shell :deep(.bg-[#1a1200]),
+.auth-shell :deep([class~="bg-[#1a1200]"]),
 .auth-shell :deep(.dark\:bg-amber-900\/20) {
   background: rgba(251, 191, 36, 0.08) !important;
 }
@@ -205,7 +205,7 @@ onMounted(() => {
 
 /* Background overrides */
 .auth-shell :deep(.bg-white),
-.auth-shell :deep(.dark\:bg-[#0d0d0d]) {
+.auth-shell :deep([class~="dark:bg-[#0d0d0d]"]) {
   background-color: #111111 !important;
 }
 
