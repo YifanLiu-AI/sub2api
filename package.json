@@ -12,7 +12,10 @@
     "typecheck": "vue-tsc --noEmit && tsc --noEmit -p tsconfig.node.json --tsBuildInfoFile node_modules/.cache/vite-config.tsbuildinfo",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "budget:build": "node scripts/build-budget.mjs",
+    "budget:check": "node scripts/build-budget.mjs --check",
+    "check": "pnpm lint:check && pnpm budget:check && pnpm exec vitest run --maxWorkers=2 --minWorkers=1 && pnpm build"
   },
   "dependencies": {
     "@airwallex/components-sdk": "^1.30.2",

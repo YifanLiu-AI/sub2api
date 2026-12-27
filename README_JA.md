@@ -1,25 +1,39 @@
-# CCF · 学生向けの利用状況ダッシュボード
+# CCF · 学生向けの AI 利用状況と予算管理
 
 [![フロントエンドの検証](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml/badge.svg)](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml) [![Vue](https://img.shields.io/badge/Vue-3-40785b)](src/views/HomeView.vue) [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-316798)](tsconfig.json) [![pnpm](https://img.shields.io/badge/pnpm-10.33.0-995606)](pnpm-lock.yaml)
 
 [English](README.md) · [简体中文](README_CN.md) · 日本語
 
-[Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) を基にした Vue クライアントです。ホーム画面、利用状況のグラフ、管理画面を収録しています。テストとビルドは単体で実行できます。ログインと実際の利用データの表示には、互換性のあるバックエンドが必要です。
+**今月の授業プロジェクトの予算は20ドル。月末まで足りるでしょうか。** CCF では、モデル別の利用額、今月末の予想額、明日から1日に使える金額を確認できます。
 
-![暗い背景に青と緑の見出しを配置した CCF のホーム画面](assets/screens/after-home.png)
+**[予算の試算ツールをダウンロード](https://github.com/YifanLiu-AI/sub2api/raw/refs/heads/main/public/Budget.html)** · [サンプル CSV](examples/usage.csv) · [Web 画面の例](assets/screens/after-home.png)
 
-*リポジトリに含まれるデザイン例です。画面の稼働状況や数値はサンプルです。*
+[![4月15日時点の利用額は12ドル、月末の予想額は24ドル。](docs/demos/budget-ja.png)](public/Budget.html)
 
-## 検証手順
+## サンプルで試す
+
+1. `Budget.html` をブラウザーで開きます。架空の授業プロジェクトの明細が表示されます。アカウントなしでオフラインでも使えます。
+2. 4月15日までに12ドルを使い、残りは8ドルです。明日から1日0.53ドル使えます。今のペースでは月末に予算を4ドル超えます。
+3. 月の予算を **30** に変更すると、1日あたり1.20ドルになります。月末の予想額は24ドルのままです。モデル別の内訳を見ると、Tutor に7.05ドル使っています。
+
+自分のデータを使うには、[利用状況の画面](src/views/user/UsageView.vue) から1か月分の CSV を書き出し、**予算の試算** から **CSV を開く** を選びます。明細の `Billed Cost` を使い、1行を1リクエストとして数えます。サンプルと同じ `date,model,requests,cost` の4列も利用できます。UTF-8 形式で 8 MiB、5 万行までです。
+
+初期の集計日は対象月の最後の記録日です。月初から集計日までの平均額を使い、記録のない日はゼロとして計算します。月初からの明細をすべて含めてください。
+
+## Vue クライアントを起動する
+
+[Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) を基にした Vue クライアントです。ホーム画面、利用状況のグラフ、管理画面を収録しています。ログインと実際の利用データの表示には、互換性のあるバックエンドが必要です。
+
+### 検証手順
 
 Node.js 24 と pnpm 10.33.0 を用意します。pnpm がない場合は現在の Node 環境で `npm install --global pnpm@10.33.0` を実行してください。リポジトリのルートで以下を実行します。テストには jsdom とサンプルデータを使うため、本番環境の認証情報は不要です。
 
 ```bash
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm lint:check
-pnpm exec vitest run --maxWorkers=2 --minWorkers=1
-pnpm build
+pnpm check
 ```
+
+コード規約、単一ファイルの再現性、テスト、型と本番ビルドを検証します。[画面](src/budget/BudgetPlanner.vue)、[集計処理](src/budget/ledger.ts) やサンプルを変更したら、`pnpm budget:build` で再生成し、`pnpm check` を実行してください。
 
 ビルドではアプリと Vite 設定の型を確認し、`dist/index.html` と `dist/assets/` を生成します。再ビルドで `dist/` が更新されるため、手作業で作ったファイルは別の場所に保存してください。型チェックだけなら `pnpm typecheck`、変更を監視しながらテストする場合は `pnpm test` を使います。
 

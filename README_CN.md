@@ -1,25 +1,39 @@
-# CCF · 面向学生的用量仪表盘
+# CCF · 学生项目的 AI 用量与预算
 
 [![前端检查](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml/badge.svg)](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml) [![Vue](https://img.shields.io/badge/Vue-3-40785b)](src/views/HomeView.vue) [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-316798)](tsconfig.json) [![pnpm](https://img.shields.io/badge/pnpm-10.33.0-995606)](pnpm-lock.yaml)
 
 [English](README.md) · 简体中文 · [日本語](README_JA.md)
 
-这里是基于 [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) 改造的 Vue 客户端。仓库包含首页、用量统计、图表与管理页面。你可以独立测试和构建前端，登录与真实用量需要另行配置兼容后端。
+**课程项目这个月有 20 美元，照现在的速度够用到月底吗？** CCF 把模型调用整理成一张账单，列出每个模型花了多少、月底大概会花多少，以及从明天起每天可以用多少钱。
 
-![深色背景与蓝绿色标题的 CCF 首页](assets/screens/after-home.png)
+**[下载预算试算页](https://github.com/YifanLiu-AI/sub2api/raw/refs/heads/main/public/Budget.html)** · [示例账单](examples/usage.csv) · [在线仪表盘](assets/screens/after-home.png) · [使用场景](docs/PRD.md)
 
-*仓内设计截图，画面中的服务状态和数字仅供展示。*
+[![样例账单截至 4 月 15 日花了 12 美元，预计月底会花 24 美元。](docs/demos/budget.png)](public/Budget.html)
 
-## 先验证环境
+## 先算一笔
+
+1. 下载 `Budget.html`，用浏览器打开。页面自带一份虚构的课程项目账单。整个计算在本机完成，打开示例无需账号。
+2. 4 月 15 日已经用掉 12 美元。还剩 8 美元，接下来每天可用 0.53 美元。照前半月的用量，月底会超出预算 4 美元。
+3. 把预算改成 **30**。每天可用金额变成 1.20 美元，月末估算仍是 24 美元。看右侧的模型表，Tutor 占了 7.05 美元。
+
+已有自己的账单？在[用量页](src/views/user/UsageView.vue)按月份导出 CSV，点 **预算试算**，再点 **打开 CSV**。也可以照示例填 `date,model,requests,cost` 四列。原始用量表按 `Billed Cost` 记账，每行一次请求。文件需为 UTF-8，最多 8 MiB、5 万行。
+
+统计日默认是当月最后一条记录的日期。推算从月初开始，没有记录的日子按零计算。为了让结果有参考价值，请包含从月初到统计日的全部记录。
+
+## 运行完整的 Vue 客户端
+
+CCF 基于 [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api)，包含首页、仪表盘、用量图表与管理页面。要登录并查看实时数据，需要另外运行兼容的后端。
+
+### 验证环境
 
 准备 Node.js 24 和 pnpm 10.33.0。若未安装 pnpm，可在当前 Node 环境执行 `npm install --global pnpm@10.33.0`。在仓库根目录依次运行以下命令。测试使用 jsdom 和样例数据，无需线上凭据。
 
 ```bash
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm lint:check
-pnpm exec vitest run --maxWorkers=2 --minWorkers=1
-pnpm build
+pnpm check
 ```
+
+检查包含代码规范、预算单文件、单元测试、类型和生产构建。改动[预算界面](src/budget/BudgetPlanner.vue)、[账单解析](src/budget/ledger.ts)或示例后，先运行 `pnpm budget:build` 重新生成离线页，然后执行 `pnpm check`。
 
 构建会检查 Vue、TypeScript 和 Vite 配置。成功后应出现 `dist/index.html` 和 `dist/assets/`。再次构建会刷新 `dist/`，请把手工文件保存在其他位置。只检查类型可运行 `pnpm typecheck`，开发时用 `pnpm test` 持续运行相关测试。
 

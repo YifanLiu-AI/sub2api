@@ -2,6 +2,7 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 
+import { readUsage } from '@/budget/ledger'
 import UsageView from '../UsageView.vue'
 
 const { query, getStatsByDateRange, list, showError, showWarning, showSuccess, showInfo } = vi.hoisted(() => ({
@@ -390,6 +391,9 @@ describe('user UsageView tooltip', () => {
       reader.onerror = () => reject(reader.error)
       reader.readAsText(exportedBlob as Blob)
     })
+    expect(readUsage(csv)).toEqual([
+      { date: '2026-03-08', model: 'gpt-image-2', requests: 1n, cost: 20000000n }
+    ])
     expect(csv).toContain('Billing Mode')
     expect(csv).toContain('Image')
     expect(csv).not.toContain(',Token,0,0,0,0,')

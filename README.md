@@ -1,25 +1,39 @@
-# CCF · Campus, Care, Future
+# CCF · AI usage and budgets for students
 
 [![Frontend](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml/badge.svg)](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml) [![Vue](https://img.shields.io/badge/Vue-3-40785b)](src/views/HomeView.vue) [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-316798)](tsconfig.json) [![pnpm](https://img.shields.io/badge/pnpm-10.33.0-995606)](pnpm-lock.yaml)
 
 English · [简体中文](README_CN.md) · [日本語](README_JA.md)
 
-A student-focused Vue interface based on [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api). Explore the home page, dashboard, usage charts and administration views. The repository contains the web client. A compatible API is a separate service.
+**Will a $20 project budget last until the end of the month?** CCF turns model usage into a daily allowance, a month-end estimate and a breakdown by model.
 
-![CCF landing page with a graphite background and green-blue headline](assets/screens/after-home.png)
+**[Download the budget planner](https://github.com/YifanLiu-AI/sub2api/raw/refs/heads/main/public/Budget.html)** · [Sample CSV](examples/usage.csv) · [Web client preview](assets/screens/after-home.png)
 
-*Design snapshot from this repository. Service indicators and sample values in the screenshot are illustrative.*
+[![A sample project spent $12 by April 15 and is on track to spend $24.](docs/demos/budget-en.png)](public/Budget.html)
 
-## Reproduce the frontend checks
+## Try the planner
+
+1. Open `Budget.html` in your browser. A fictional class project is already loaded. The file works offline without an account.
+2. By April 15 the project has spent $12. With $8 left, the team can spend $0.53 a day. Continuing at the same pace would put them $4 over budget.
+3. Change the monthly budget to **30**. The daily allowance rises to $1.20. The forecast stays at $24. Tutor accounts for $7.05 of the spending so far.
+
+To use your own data, export a month of CSV from the [usage page](src/views/user/UsageView.vue), choose **Budget planner**, then **Open CSV**. Each row in the dashboard export counts as one request at its `Billed Cost`. You can also use the four-column sample with `date,model,requests,cost`. Use UTF-8, up to 8 MiB and 50,000 rows.
+
+The last entry in a month sets the initial cutoff. The estimate averages spending from the first of that month through the selected day. Missing days count as zero, so include the entire period.
+
+## Run the Vue client
+
+CCF is a student-focused web client based on [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api). It includes a landing page, dashboards, usage charts and administration views. Login and live usage require a separate, compatible backend.
+
+### Reproduce the frontend checks
 
 Use Node.js 24 and pnpm 10.33.0. If pnpm is missing, install that version in your Node environment with `npm install --global pnpm@10.33.0`. Start in the repository root. Tests run in jsdom with fixtures and require no live service credentials.
 
 ```bash
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm lint:check
-pnpm exec vitest run --maxWorkers=2 --minWorkers=1
-pnpm build
+pnpm check
 ```
+
+The checks cover linting, the portable page, unit tests, types and the production build. After changing the [planner](src/budget/BudgetPlanner.vue), [ledger](src/budget/ledger.ts) or sample CSV, run `pnpm budget:build` to regenerate the file, then `pnpm check`.
 
 A successful build type-checks the application and Vite configuration, then writes `dist/index.html` and hashed files to `dist/assets/`. Vite refreshes `dist/` on rebuild. Keep manually created files elsewhere. Run `pnpm typecheck` for just the type checks or `pnpm test` in watch mode.
 

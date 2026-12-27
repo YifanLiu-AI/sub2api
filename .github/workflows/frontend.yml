@@ -19,10 +19,9 @@ jobs:
           package-manager-cache: false
       - run: npm install --global pnpm@10.33.0
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm lint:check
-      - run: pnpm exec vitest run --maxWorkers=2 --minWorkers=1
-      - run: pnpm build
+      - run: pnpm check
       - name: Confirm local output and clean tracked files
         run: |
           test -s dist/index.html
+          cmp public/Budget.html dist/Budget.html
           git diff --exit-code
