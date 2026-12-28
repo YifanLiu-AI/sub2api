@@ -1,5 +1,7 @@
 # User Surface Redesign
 
+> This is the earlier copper and slate design brief. For the campus interface, see the [CCF screen guide](campus-ui.md).
+
 ## Scope
 
 - Extend the existing auth redesign into the authenticated user product surfaces.

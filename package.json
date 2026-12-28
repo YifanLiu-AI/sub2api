@@ -12,6 +12,7 @@
     "typecheck": "vue-tsc --noEmit && tsc --noEmit -p tsconfig.node.json --tsBuildInfoFile node_modules/.cache/vite-config.tsbuildinfo",
     "test": "vitest",
     "test:run": "vitest run",
+    "test:ui": "vitest run src/components/home src/components/charts/__tests__/ModelDistributionChart.spec.ts src/composables/__tests__/usePersistedPageSize.spec.ts src/budget --maxWorkers=2 --minWorkers=1",
     "test:coverage": "vitest run --coverage",
     "budget:build": "node scripts/build-budget.mjs",
     "budget:check": "node scripts/build-budget.mjs --check",
