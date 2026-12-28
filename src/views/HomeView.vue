@@ -1,111 +1,58 @@
 <template>
   <div v-if="homeContent" class="min-h-screen">
-    <iframe v-if="isHomeContentUrl" :src="homeContent.trim()" class="h-screen w-full border-0" allowfullscreen />
+    <iframe
+      v-if="isHomeContentUrl" :src="homeContent.trim()" :title="siteName"
+      class="h-screen w-full border-0" allowfullscreen
+    />
     <div v-else v-html="homeContent" />
   </div>
-
-  <div v-else class="relative min-h-screen flex flex-col" style="background-color:#0a0a0a;">
-
-    <!-- ── Nav ── -->
-    <header class="sticky top-0 z-30 flex h-14 items-center justify-between px-5 border-b border-neutral-800/40"
-      style="background-color: var(--glass-header); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);">
-      <div class="flex items-center gap-3">
-        <div class="flex h-7 w-7 items-center justify-center overflow-hidden rounded-lg border border-neutral-700/60 bg-neutral-800/80">
-          <img v-if="siteLogo" :src="siteLogo" class="h-full w-full object-contain" />
-          <span v-else class="text-xs font-bold text-neutral-200">C</span>
+  <div v-else class="campus">
+    <header>
+      <div class="identity">
+        <img v-if="siteLogo" :src="siteLogo" alt="" width="34" height="34" />
+        <div>
+          <h1>{{ siteName }}</h1>
+          <p v-if="siteSubtitle">{{ siteSubtitle }}</p>
         </div>
-        <span class="text-sm font-semibold text-neutral-200 tracking-tight">{{ siteName }}</span>
-        <span class="hidden sm:inline-block text-xs text-neutral-600 font-mono">·&nbsp;{{ siteSubtitle }}</span>
       </div>
-      <div class="flex items-center gap-3">
-        <LocaleSwitcher />
-        <a v-if="docUrl" :href="docUrl" target="_blank"
-          class="hidden sm:flex items-center gap-1.5 text-sm text-neutral-500 hover:text-neutral-300 transition-colors px-2 py-1 rounded-lg hover:bg-neutral-800/60">
-          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.966 8.966 0 00-6 2.292m0-14.25v14.25" />
-          </svg>
-          Docs
-        </a>
-        <router-link :to="isAuthenticated ? dashboardPath : '/login'"
-          class="flex items-center gap-1.5 rounded-lg border border-neutral-700/60 bg-neutral-800/60 px-3 py-1.5 text-sm font-medium text-neutral-200 transition-all hover:border-neutral-600 hover:bg-neutral-800">
-          {{ isAuthenticated ? 'Dashboard →' : 'Login' }}
-        </router-link>
-      </div>
+      <LocaleSwitcher />
     </header>
-
-    <!-- ── Hero ── -->
-    <main class="flex-1 flex flex-col items-center justify-center px-4 py-20 text-center">
-
-      <!-- Badge -->
-      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#81a1c1]/20 bg-[#81a1c1]/8 px-3.5 py-1 text-xs font-medium text-[#81a1c1]">
-        <span class="h-1.5 w-1.5 rounded-full bg-[#a3be8c] animate-pulse"></span>
-        All systems operational
-      </div>
-
-      <!-- Headline -->
-      <p class="mb-5 text-sm font-semibold tracking-[0.25em] uppercase text-neutral-500">
-        CCF · Campus · Care · Future
-      </p>
-      <h1 class="mb-10 max-w-3xl text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-none"
-        style="font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;">
-        <span class="text-transparent bg-clip-text"
-          style="background-image: linear-gradient(135deg, #81a1c1 0%, #88c0d0 45%, #a3be8c 100%); -webkit-background-clip: text;">
-          AI for students,
-        </span><br />
-        <span class="text-neutral-100">by students.</span>
-      </h1>
-
-      <!-- CTA -->
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <router-link :to="isAuthenticated ? dashboardPath : '/login'"
-          class="flex items-center gap-2 rounded-xl border border-[#81a1c1]/30 bg-[#81a1c1]/10 px-5 py-2.5 text-sm font-semibold text-[#88c0d0] transition-all hover:border-[#81a1c1]/60 hover:bg-[#81a1c1]/15">
-          {{ isAuthenticated ? 'Go to Dashboard' : 'Get Started Free' }}
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
+    <main>
+      <nav :aria-label="zh ? '校园服务' : 'Campus services'">
+        <router-link :to="isAuthenticated ? dashboardPath : '/login'" class="workspace">
+          {{ isAuthenticated ? (zh ? '仪表盘' : 'Dashboard') : (zh ? '登录' : 'Log in') }}
         </router-link>
-        <a v-if="docUrl" :href="docUrl" target="_blank"
-          class="flex items-center gap-2 rounded-xl border border-neutral-700/60 bg-neutral-800/40 px-5 py-2.5 text-sm font-medium text-neutral-400 transition-all hover:border-neutral-600 hover:text-neutral-200">
-          Read the Docs
+        <a v-if="docUrl" :href="docUrl" target="_blank" rel="noopener noreferrer">
+          {{ zh ? '站点文档' : 'Documentation' }}
         </a>
-      </div>
-
-      <!-- Quick code -->
-      <div class="mt-12 w-full max-w-lg">
-        <div class="card overflow-hidden text-left">
-          <div class="flex items-center gap-2 border-b border-neutral-800/60 px-4 py-2.5">
-            <div class="flex gap-1.5">
-              <span class="h-2.5 w-2.5 rounded-full bg-neutral-700"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-neutral-700"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-neutral-700"></span>
-            </div>
-            <span class="ml-1 text-xs text-neutral-600 font-mono">quickstart.py</span>
-          </div>
-          <pre class="px-5 py-4 text-xs leading-relaxed font-mono overflow-x-auto scrollbar-hide"><span class="text-neutral-600">from</span> <span class="text-[#88c0d0]">openai</span> <span class="text-neutral-600">import</span> <span class="text-neutral-300">OpenAI</span>
-
-<span class="text-neutral-500"># drop-in replacement — just change base_url</span>
-<span class="text-neutral-300">client</span> <span class="text-neutral-500">=</span> <span class="text-neutral-300">OpenAI</span>(
-  <span class="text-[#81a1c1]">api_key</span><span class="text-neutral-500">=</span><span class="text-[#a3be8c]">"sk-ccf-..."</span><span class="text-neutral-500">,</span>
-  <span class="text-[#81a1c1]">base_url</span><span class="text-neutral-500">=</span><span class="text-[#a3be8c]">"https://api.ccfuck.me/v1"</span><span class="text-neutral-500">,</span>
-)
-
-<span class="text-neutral-300">response</span> <span class="text-neutral-500">=</span> <span class="text-neutral-300">client</span>.<span class="text-[#88c0d0]">chat</span>.<span class="text-[#88c0d0]">completions</span>.<span class="text-[#88c0d0]">create</span>(
-  <span class="text-[#81a1c1]">model</span><span class="text-neutral-500">=</span><span class="text-[#a3be8c]">"gpt-5"</span><span class="text-neutral-500">,</span>
-  <span class="text-[#81a1c1]">messages</span><span class="text-neutral-500">=</span>[{<span class="text-[#a3be8c]">"role"</span>: <span class="text-[#a3be8c]">"user"</span><span class="text-neutral-500">,</span> <span class="text-[#a3be8c]">"content"</span>: <span class="text-[#a3be8c]">"hi"</span>}]
-)</pre>
-        </div>
-      </div>
+        <span lang="en">AI for students, by students.</span>
+      </nav>
+      <CampusOverview :site-name="siteName">
+        <section aria-labelledby="python-heading">
+          <h2 id="python-heading">{{ zh ? 'Python 调用示例' : 'Example request in Python' }}</h2>
+          <pre tabindex="0" aria-labelledby="python-heading"><code>{{ example }}</code></pre>
+        </section>
+      </CampusOverview>
     </main>
-
-    <CampusOverview :site-name="siteName" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore, useAppStore } from '@/stores'
 import CampusOverview from '@/components/home/CampusOverview.vue'
 import LocaleSwitcher from '@/components/common/LocaleSwitcher.vue'
+
+const { locale } = useI18n()
+const zh = computed(() => locale.value.startsWith('zh'))
+const example = `from openai import OpenAI
+
+client = OpenAI(base_url="https://api.ccfuck.me/v1")
+response = client.chat.completions.create(
+    model="gpt-5",
+    messages=[{"role": "user", "content": "Hello!"}],
+)`
 
 const authStore = useAuthStore()
 const appStore = useAppStore()
@@ -124,3 +71,50 @@ onMounted(() => {
   if (!appStore.publicSettingsLoaded) appStore.fetchPublicSettings()
 })
 </script>
+
+<style scoped>
+.campus {
+  --paper: #fcfcfa;
+  --ink: #182721;
+  --quiet: #56615b;
+  --line: #d5dad5;
+  --layer: #f0f3f0;
+  --link: #185c4d;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100svh;
+  padding: clamp(1rem, 4vw, 3.75rem);
+  overflow-wrap: anywhere;
+}
+html.dark .campus {
+  --paper: #151918;
+  --ink: #ecf1ed;
+  --quiet: #bcc9c2;
+  --line: #434c48;
+  --layer: #202825;
+  --link: #9ddac7;
+}
+header, main { width: min(64rem, 100%); margin-inline: auto }
+header, nav, .identity { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem }
+header { justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 1.3rem }
+.identity > div { min-width: 0 }
+.identity img { object-fit: contain }
+h1 { font: 600 1.9rem/1.3 var(--ccf-serif) }
+p, nav span { font-size: .98rem; color: var(--quiet) }
+nav { padding-block: 1.25rem; gap: .75rem 1.25rem }
+nav span { margin-inline-start: auto }
+a { text-decoration: underline; text-underline-offset: .2em; color: var(--link) }
+.workspace { padding: .57rem 1.4rem; color: var(--paper); background: var(--link); border-radius: .4rem; text-decoration: none }
+h2 { font-size: 1.15rem; font-weight: 600 }
+pre {
+  margin-block-start: .85rem; padding: 1.1rem; color: var(--ink); background: var(--layer);
+  border-radius: .5rem; font-size: .9rem; line-height: 1.75; overflow: auto; white-space: pre-wrap;
+  overflow-wrap: anywhere; tab-size: 4;
+}
+@media (max-width: 40rem) {
+  nav span { flex-basis: 100% }
+  nav { align-items: baseline }
+  pre { padding: .75rem; font-size: .83rem }
+}
+@media (prefers-contrast: more) { .campus { --quiet: var(--ink); --line: var(--ink) } }
+</style>

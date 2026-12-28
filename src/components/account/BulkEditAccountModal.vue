@@ -9,14 +9,6 @@
       <!-- Info -->
       <div class="rounded-lg bg-[#81a1c1]/12 p-4 dark:bg-[#81a1c1]/12">
         <p class="text-sm text-[#81a1c1]/80 dark:text-[#81a1c1]">
-          <svg class="mr-1.5 inline h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
           {{ t('admin.accounts.bulkEdit.selectionInfo', { count: targetMode === 'filtered' ? targetPreviewCount : accountIds.length }) }}
         </p>
       </div>
@@ -24,9 +16,6 @@
       <!-- Mixed platform warning -->
       <div v-if="isMixedPlatform" class="rounded-lg bg-[#ebcb8b]/12 p-4 dark:bg-[#ebcb8b]/15">
         <p class="text-sm text-[#d08770]/80 dark:text-[#d08770]">
-          <svg class="mr-1.5 inline h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
           {{ t('admin.accounts.bulkEdit.mixedPlatformWarning', { platforms: targetSelectedPlatforms.join(', ') }) }}
         </p>
       </div>
@@ -162,19 +151,6 @@
                 ]"
                 @click="modelRestrictionMode = 'whitelist'"
               >
-                <svg
-                  class="mr-1.5 inline h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
                 {{ t('admin.accounts.modelWhitelist') }}
               </button>
               <button
@@ -187,19 +163,6 @@
                 ]"
                 @click="modelRestrictionMode = 'mapping'"
               >
-                <svg
-                  class="mr-1.5 inline h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
-                  />
-                </svg>
                 {{ t('admin.accounts.modelMapping') }}
               </button>
             </div>
@@ -208,19 +171,6 @@
             <div v-if="modelRestrictionMode === 'whitelist'">
               <div class="mb-3 rounded-lg bg-[#81a1c1]/12 p-3 dark:bg-[#81a1c1]/12">
                 <p class="text-xs text-[#81a1c1]/80 dark:text-[#81a1c1]">
-                  <svg
-                    class="mr-1 inline h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
                   {{ t('admin.accounts.selectAllowedModels') }}
                 </p>
               </div>
@@ -242,19 +192,6 @@
             <div v-else>
               <div class="mb-3 rounded-lg bg-[#b48ead]/12 p-3 dark:bg-[#b48ead]/12">
                 <p class="text-xs text-[#b48ead]/80 dark:text-[#b48ead]">
-                  <svg
-                    class="mr-1 inline h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
                   {{ t('admin.accounts.mapRequestModels') }}
                 </p>
               </div>
@@ -272,19 +209,7 @@
                     class="input flex-1"
                     :placeholder="t('admin.accounts.requestModel')"
                   />
-                  <svg
-                    class="h-4 w-4 flex-shrink-0 text-neutral-400"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M14 5l7 7m0 0l-7 7m7-7H3"
-                    />
-                  </svg>
+                  <span class="shrink-0">→</span>
                   <input
                     v-model="mapping.to"
                     type="text"
@@ -292,18 +217,12 @@
                     :placeholder="t('admin.accounts.actualModel')"
                   />
                   <button
+                    :aria-label="t('common.delete')"
                     type="button"
                     class="rounded-lg p-2 text-[#bf616a]/80 transition-colors hover:bg-[#bf616a] hover:text-red-400/70 dark:hover:bg-[#bf616a]/15"
                     @click="removeModelMapping(index)"
                   >
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                      />
-                    </svg>
+                    <span aria-hidden="true" class="inline-block min-w-4 text-center leading-none">×</span>
                   </button>
                 </div>
               </div>
@@ -313,19 +232,6 @@
                 class="mb-3 w-full rounded-lg border-2 border-dashed border-gray-300 px-4 py-2 text-gray-600 transition-colors hover:border-gray-400 hover:text-neutral-400 dark:border-neutral-700/60 dark:text-neutral-400 dark:hover:border-dark-400 dark:hover:text-neutral-400"
                 @click="addModelMapping"
               >
-                <svg
-                  class="mr-1 inline h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
                 {{ t('admin.accounts.addMapping') }}
               </button>
 
@@ -409,15 +315,9 @@
               aria-labelledby="bulk-edit-custom-error-codes-label"
               @keyup.enter="addCustomErrorCode"
             />
-            <button type="button" class="btn btn-secondary px-3" @click="addCustomErrorCode">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M12 4v16m8-8H4"
-                />
-              </svg>
+            <button
+              :aria-label="t('common.add')" type="button" class="btn btn-secondary px-3" @click="addCustomErrorCode">
+              <span aria-hidden="true" class="inline-block min-w-4 text-center leading-none">+</span>
             </button>
           </div>
 
@@ -1043,31 +943,13 @@
           {{ t('common.cancel') }}
         </button>
         <button
+          :aria-busy="submitting"
           type="submit"
           form="bulk-edit-account-form"
           :disabled="submitting"
           class="btn btn-primary"
         >
-          <svg
-            v-if="submitting"
-            class="-ml-1 mr-2 h-4 w-4 animate-spin"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            />
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            />
-          </svg>
+          <span v-if="submitting" aria-hidden="true">…</span>
           {{
             submitting ? t('admin.accounts.bulkEdit.updating') : t('admin.accounts.bulkEdit.submit')
           }}

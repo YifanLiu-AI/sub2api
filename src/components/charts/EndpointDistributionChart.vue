@@ -90,12 +90,15 @@
             <template v-for="item in displayEndpointStats" :key="item.endpoint">
               <tr
                 class="border-t border-gray-100 cursor-pointer transition-colors hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-neutral-900/40"
+                tabindex="0"
+                @keydown.enter.self.prevent="toggleBreakdown(item.endpoint)"
+                @keydown.space.self.prevent="toggleBreakdown(item.endpoint)"
                 @click="toggleBreakdown(item.endpoint)"
               >
                 <td class="max-w-[180px] truncate py-1.5 font-medium text-[#81a1c1]/80 hover:text-blue-400/80 dark:text-[#81a1c1] dark:hover:text-blue-400/70" :title="item.endpoint">
                   <span class="inline-flex items-center gap-1">
-                    <svg v-if="expandedKey === item.endpoint" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    <svg v-else class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    <span v-if="expandedKey === item.endpoint" aria-hidden="true">−</span>
+                    <span v-else aria-hidden="true">+</span>
                     {{ item.endpoint }}
                   </span>
                 </td>

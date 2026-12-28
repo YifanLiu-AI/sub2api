@@ -194,20 +194,11 @@ watch(
         <div class="grid grid-cols-8 gap-2">
           <div class="col-span-2 compact-select">
             <div class="relative group">
-              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                <svg
-                  class="h-3.5 w-3.5 text-neutral-400 transition-colors group-focus-within:text-blue-400/80"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </div>
               <input
                 v-model="q"
+                :aria-label="t('admin.ops.errorDetails.searchPlaceholder')"
                 type="text"
-                class="w-full rounded-lg border-gray-200 bg-gray-50/50 py-1.5 pl-9 pr-3 text-xs font-medium text-gray-700 transition-all focus:border-[#81a1c1]/20 focus:bg-white focus:ring-2 focus:ring-neutral-600/10 dark:border-neutral-800/60 dark:bg-[#0d0d0d] dark:text-neutral-300 dark:focus:bg-neutral-800"
+                class="w-full rounded-lg border-gray-200 bg-gray-50/50 py-1.5 px-3 text-xs font-medium text-gray-700 transition-all focus:border-[#81a1c1]/20 focus:bg-white focus:ring-2 focus:ring-neutral-600/10 dark:border-neutral-800/60 dark:bg-[#0d0d0d] dark:text-neutral-300 dark:focus:bg-neutral-800"
                 :placeholder="t('admin.ops.errorDetails.searchPlaceholder')"
               />
             </div>

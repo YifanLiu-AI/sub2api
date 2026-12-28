@@ -14,12 +14,9 @@
         <input
           v-model="search"
           type="text"
-          class="input pl-9"
+          class="input"
           :placeholder="t('keys.searchPlaceholder')"
         />
-        <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-        </svg>
       </div>
 
       <div v-if="loading" class="py-6 text-center text-sm text-neutral-400">

@@ -27,9 +27,9 @@
         </div>
         <div class="mt-2 flex items-center justify-between border-t border-gray-200 pt-2 dark:border-neutral-800/60">
           <span class="text-xs text-neutral-400">{{ t('admin.accounts.modelCount', { count: modelValue.length }) }}</span>
-          <svg class="h-5 w-5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
+          <button type="button" class="shrink-0 rounded px-1 py-1 text-xs" :aria-expanded="showDropdown">
+            {{ showDropdown ? t('common.collapse') : t('common.expand') }}
+          </button>
         </div>
       </div>
       <!-- Dropdown List -->
@@ -48,6 +48,7 @@
         </div>
         <div class="max-h-52 overflow-auto">
           <button
+            :aria-pressed="modelValue.includes(model.value)"
             v-for="model in filteredModels"
             :key="model.value"
             type="button"
@@ -62,9 +63,7 @@
                   : 'border-gray-300 dark:border-neutral-700/60'
               ]"
             >
-              <svg v-if="modelValue.includes(model.value)" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
-              </svg>
+              <span v-if="modelValue.includes(model.value)" aria-hidden="true">✓</span>
             </span>
             <ModelIcon :model="model.value" size="18px" />
             <span class="truncate text-neutral-100 dark:text-white">{{ model.value }}</span>

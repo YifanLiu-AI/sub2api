@@ -9,13 +9,9 @@ import './style.css'
 
 function initThemeClass() {
   const savedTheme = localStorage.getItem('theme')
-  if (!savedTheme) {
-    localStorage.setItem('theme', 'dark')
-  }
-  const shouldUseDark =
-    (savedTheme ?? 'dark') === 'dark' ||
-    (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)
-  document.documentElement.classList.toggle('dark', shouldUseDark)
+  const preference = window.matchMedia('(prefers-color-scheme: dark)')
+  const dark = savedTheme === 'dark' || (savedTheme !== 'light' && preference.matches)
+  document.documentElement.classList.toggle('dark', dark)
 }
 
 async function bootstrap() {

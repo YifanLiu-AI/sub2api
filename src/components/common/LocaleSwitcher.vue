@@ -1,14 +1,13 @@
 <template>
-  <div class="flex items-center rounded-md overflow-hidden border border-neutral-700/60 bg-neutral-900">
+  <div class="languages" role="group" :aria-label="currentLocaleCode === 'zh' ? '语言' : 'Language'">
     <button
       v-for="loc in availableLocales"
       :key="loc.code"
-      @click="switchTo(loc.code)"
+      type="button"
+      :lang="loc.code"
+      :aria-pressed="currentLocaleCode === loc.code"
       :disabled="switching"
-      class="px-2 py-1 text-[11px] font-semibold transition-colors disabled:opacity-50"
-      :class="currentLocaleCode === loc.code
-        ? 'bg-neutral-700 text-neutral-100'
-        : 'text-neutral-500 hover:text-neutral-300'"
+      @click="switchTo(loc.code)"
     >{{ loc.label }}</button>
   </div>
 </template>
@@ -23,8 +22,8 @@ const switching = ref(false)
 const currentLocaleCode = computed(() => locale.value)
 
 const availableLocales = [
-  { code: 'zh', label: '文' },
-  { code: 'en', label: 'En' },
+  { code: 'zh', label: '中文' },
+  { code: 'en', label: 'English' },
 ]
 
 async function switchTo(code: string) {
@@ -37,3 +36,17 @@ async function switchTo(code: string) {
   }
 }
 </script>
+
+<style scoped>
+.languages {
+  display: inline-flex;
+  flex-wrap: wrap;
+  color: var(--ccf-text);
+  border: 1px solid var(--ccf-rule);
+  border-radius: .4rem;
+}
+button { border-radius: .34rem; padding: .42rem .7rem; min-height: 2.4rem; font-size: .93rem }
+button[aria-pressed=true] { background: var(--ccf-selected); font-weight: 600 }
+button:hover { text-decoration: underline; text-underline-offset: .2em }
+@media (forced-colors: active) { button[aria-pressed=true] { color: HighlightText; background: Highlight } }
+</style>

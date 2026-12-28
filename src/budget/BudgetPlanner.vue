@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, shallowRef, watch } from 'vue'
+import BudgetTrend from './BudgetTrend.vue'
 import sample from '../../examples/usage.csv?raw'
 import { amount, daysIn, InputError, MAX_BYTES, money, readUsage, summarize } from './ledger'
 import { labels, problems, type Language } from './labels'
@@ -39,18 +40,6 @@ const alert = computed(() => {
   const err = error.value
   if (!err) return ''
   return (err.line ? t.value.line + ' ' + err.line + ' · ' : '') + problems[lang.value][err.code] + ' ' + t.value.kept
-})
-const chart = computed(() => {
-  const data = totals.value
-  if (!data || budget.value === null) return null
-  const ceiling = Math.max(1, Number(data.projection), Number(budget.value), Number(data.spent))
-  const x = (day: number) => day / data.days * 600
-  const y = (value: bigint) => 179 - Number(value) / ceiling * 158
-  const points = data.cumulative.map((v,i) => x(i+1) + ',' + y(v)).join(' ')
-  return {
-    points:'0,179 ' + points, cap:y(budget.value), x:x(data.through),
-    y:y(data.spent), end:y(data.projection)
-  }
 })
 function share(cost: bigint) {
   const total = totals.value?.spent ?? 0n
@@ -118,17 +107,22 @@ onUnmounted(() => { generation++; window.removeEventListener('pagehide', restore
   </header>
   <main>
     <div class="lead">
-      <div><p class="source">{{ selected ? t.file + ' · ' + selected : t.source }}</p><h1>{{ t.heading }}</h1></div>
-      <div class="actions">
+      <div>
+        <h1>{{ t.heading }}</h1>
+        <p class="source" role="status">{{ selected ? t.file + ' · ' + selected : t.source }}</p>
+      </div>
+      <div class="actions" :aria-busy="pending">
+        <a :href="sampleURL" download="usage.csv">{{ t.template }}</a>
         <button id="restore" @click="restore">{{ t.restore }}</button>
         <button id="open" class="primary" @click="file?.click()">{{ pending ? t.loading : t.open }}</button>
-        <input id="csv" ref="file" type="file" hidden accept=".csv" @change="open">
+        <input id="csv" ref="file" type="file" :aria-label="t.open" hidden accept=".csv" @change="open">
       </div>
     </div>
     <p v-if="alert" class="alert" role="alert">{{ alert }}</p>
     <form @submit.prevent>
       <label>{{ t.limit }}<input id="limit" v-model="limit" type="text" inputmode="decimal"
-        maxlength="21" autocomplete="off" :aria-invalid="budget === null"></label>
+        autocomplete="off" :aria-invalid="budget === null"
+        :aria-describedby="budget === null ? 'budget-error' : undefined"></label>
       <label>{{ t.month }}<select id="month" v-model="month">
         <option v-for="key in months" :key="key" :value="key">{{ key }}</option>
       </select></label>
@@ -136,8 +130,8 @@ onUnmounted(() => { generation++; window.removeEventListener('pagehide', restore
         <option v-for="day in daysIn(month)" :key="day" :value="day">{{ month + '-' + String(day).padStart(2,'0') }}</option>
       </select></label>
     </form>
-    <p v-if="!totals" class="alert" role="alert">{{ t.emptyBudget }}</p>
-    <template v-if="totals && chart">
+    <p v-if="!totals" id="budget-error" class="alert" role="alert">{{ t.emptyBudget }}</p>
+    <template v-if="totals && budget !== null">
       <section class="summary" aria-live="polite">
         <div><h2>{{ t.today }}</h2><b id="spent">{{ money(totals.spent) }}</b></div>
         <div><h2>{{ totals.remaining < 0n ? t.over : t.leftover }}</h2>
@@ -156,55 +150,38 @@ onUnmounted(() => { generation++; window.removeEventListener('pagehide', restore
             <template v-else-if="difference">{{ difference > 0n ? t.high : t.low }} <strong>{{ magnitude(difference) }}</strong></template>
             <template v-else>{{ t.even }}</template>
           </p>
-          <figure>
-            <svg v-if="chart" viewBox="0 0 600 186" preserveAspectRatio="none" aria-hidden="true">
-              <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
-                <stop stop-color="#69d6bd" stop-opacity=".26"/><stop offset="1" stop-color="#69d6bd" stop-opacity=".01"/>
-              </linearGradient></defs>
-              <path d="M0 21h600M0 100h600M0 179h600" stroke="#33404c" stroke-width="1"/>
-              <polygon :points="chart.points+' '+chart.x+',179'" fill="url(#shade)"/>
-              <line x1="0" :y1="chart.cap" x2="600" :y2="chart.cap" stroke="#f2bb77" stroke-width="2" stroke-dasharray="4 6"/>
-              <polyline :points="chart.points" stroke="#69d6bd" fill="none" stroke-width="4" stroke-linejoin="round"/>
-              <line :x1="chart.x" :y1="chart.y" x2="600" :y2="chart.end" stroke="#9ebfff" stroke-dasharray="9 6" stroke-width="3"/>
-              <circle :cx="chart.x" :cy="chart.y" r="5" fill="#69d6bd"/>
-            </svg>
-            <div class="axis"><span>{{ month }}-01</span><span>{{ month+'-'+totals.days }}</span></div>
-            <figcaption><span>{{ t.actual }}</span><span>{{ t.estimate }}</span><span>{{ t.budget }} {{ money(budget ?? 0n) }}</span></figcaption>
-          </figure>
-          <details>
-            <summary>{{ t.dayCost }}</summary>
-            <table>
-              <thead><tr><th>{{ t.day }}</th><th>{{ t.cost }}</th><th>{{ t.cumulative }}</th></tr></thead>
-              <tbody><tr v-for="(v,i) in totals.cumulative" :key="i">
-                <td>{{ i+1 }}</td><td>{{ money(v-(totals.cumulative[i-1] ?? 0n)) }}</td><td>{{ money(v) }}</td>
-              </tr></tbody>
-            </table>
-          </details>
+          <BudgetTrend :totals="totals" :budget="budget" :month="month" :labels="t" />
         </section>
         <section class="panel">
           <div class="between"><h2>{{ t.breakdown }}</h2><span class="muted">{{ t.calls }} · {{ String(totals.requests) }}</span></div>
           <p v-if="!visible.length">{{ t.none }}</p>
-          <table v-else id="models">
-            <thead><tr><th>{{ t.model }}</th><th>{{ t.calls }}</th><th>{{ t.cost }}</th><th>{{ t.share }}</th></tr></thead>
-            <tbody><tr v-for="model in visible" :key="model.name">
-              <td>{{ model.name }}<span class="track"><span :style="{width: share(model.cost)+'%'}"></span></span></td>
-              <td>{{ String(model.requests) }}</td><td>{{ money(model.cost) }}</td><td>{{ share(model.cost) }}%</td>
-            </tr></tbody>
-          </table>
+          <div v-else class="table-scroll" tabindex="0" role="region" :aria-label="t.breakdown">
+            <table id="models" :aria-label="t.breakdown">
+              <thead><tr>
+                <th scope="col">{{ t.model }}</th><th scope="col">{{ t.calls }}</th>
+                <th scope="col">{{ t.cost }}</th><th scope="col">{{ t.share }}</th>
+              </tr></thead>
+              <tbody><tr v-for="model in visible" :key="model.name">
+                <th scope="row"><bdi>{{ model.name }}</bdi></th>
+                <td>{{ String(model.requests) }}</td><td>{{ money(model.cost) }}</td><td>{{ share(model.cost) }}%</td>
+              </tr></tbody>
+            </table>
+          </div>
           <div v-if="pages > 1" class="between pager">
-            <button :disabled="page === 0" @click="page--">{{ t.previous }}</button>{{ page+1 }} / {{ pages }}
+            <button :disabled="page === 0" @click="page--">{{ t.previous }}</button>
+            <span aria-live="polite">{{ page+1 }} / {{ pages }}</span>
             <button :disabled="page+1 === pages" @click="page++">{{ t.next }}</button>
           </div>
         </section>
       </div>
     </template>
-    <details class="guide">
-      <summary>{{ t.notes }}</summary>
-      <p>{{ t.instructions }}</p><a :href="sampleURL" download="usage.csv">{{ t.template }}</a>
-      <code>date,model,requests,cost</code>
-      <p>{{ t.format }}</p><p>{{ t.formula }}</p>
+    <section class="notes">
+      <h2>{{ t.notes }}</h2>
+      <p><code>date,model,requests,cost</code> · <code>Time,Model,Billed Cost</code></p>
+      <p>{{ t.format }}</p>
+      <p>{{ t.formula }}</p>
       <p v-if="totals && totals.perDay !== null">{{ t.perDay }} · {{ money(totals.perDay) }}</p>
-    </details>
+    </section>
   </main>
 </template>
 

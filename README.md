@@ -2,14 +2,9 @@
 
 **Campus · Care · Future** is a student-designed Vue 3 interface for Sub2API. Open the dashboard to see how your project is using AI, compare activity across models, and follow a spike in the chart down to the requests that caused it.
 
-[![Frontend checks](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml/badge.svg)](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml)
-[![Vue 3](https://img.shields.io/badge/Vue-3-40785b)](src/views/HomeView.vue)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-316798)](tsconfig.json)
-[![pnpm](https://img.shields.io/badge/pnpm-10.33.0-995606)](pnpm-lock.yaml)
+[`Frontend checks`](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml)  [`Vue 3`](src/views/HomeView.vue)  [`TypeScript`](tsconfig.json)  [`pnpm`](pnpm-lock.yaml)
 
 English · [简体中文](README_CN.md) · [日本語](README_JA.md)
-
-[![CCF campus homepage with the original blue, cyan and green headline](assets/screens/after-home.png)](src/views/HomeView.vue)
 
 [Page guide](#find-your-way-around) · [Run the app](#run-the-app) · [Compare the designs](#what-changed) · [Product brief](docs/PRD.md)
 
@@ -39,7 +34,7 @@ pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev --host 127.0.0.1
 ```
 
-Open `/home` at the address printed by Vite. The default is [127.0.0.1:3000/home](http://127.0.0.1:3000/home). CCF's default homepage is shown when the site has no custom home content. Live charts and workspace pages need a connected site. Without one, use the screenshots below and run `pnpm test:ui` to exercise the campus overview, model chart, pagination and optional planner with local fixtures.
+Open `/home` at the address printed by Vite. The default is [127.0.0.1:3000/home](http://127.0.0.1:3000/home). CCF's default homepage is shown when the site has no custom home content. Live charts and workspace pages need a connected site. Without one, run `pnpm test:ui` to exercise the campus overview, model chart, pagination and optional planner with local fixtures.
 
 ```bash
 pnpm test:ui
@@ -51,16 +46,9 @@ The build checks types and writes `dist/index.html` and `dist/assets/`. Rebuildi
 
 ## What changed
 
-CCF keeps the original page structure. The home headline uses Space Grotesk with a Nord gradient. A fine grid sits behind translucent headers, sidebars, cards and tables. Compare the same screens before and after the redesign.
+The campus page follows the system theme until you choose a preference. Services and the Python example sit side by side on wide screens and stack on a phone. Figures from the original design are marked as examples. The dashboard shows actual usage.
 
-| Dashboard | Usage |
-| --- | --- |
-| [![CCF dashboard](assets/screens/after-dashboard.png)](assets/screens/before-dashboard.png) | [![CCF usage table](assets/screens/after-usage.png)](assets/screens/before-usage.png) |
-| [Before](assets/screens/before-dashboard.png) · [After](assets/screens/after-dashboard.png) | [Before](assets/screens/before-usage.png) · [After](assets/screens/after-usage.png) |
-
-[Home comparison](docs/campus-ui.md) · [Channel monitor](assets/screens/after-monitor.png) · [Shared styles](src/style.css) · [Layout](src/components/layout/) · [Charts](src/components/charts/)
-
-The screenshots capture the original redesign. The figures on the default landing page are fixed design copy. Open the workspace for actual usage.
+[Page checks](docs/campus-ui.md) · [Shared styles](src/style.css) · [Layout](src/components/layout/) · [Charts](src/components/charts/)
 
 ## Optional budget planner
 

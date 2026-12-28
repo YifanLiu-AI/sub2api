@@ -1,5 +1,5 @@
 /** One cost unit is 10^-8 USD, matching the precision of UsageView's CSV. */
-const SCALE = 100_000_000n
+export const SCALE = 100_000_000n
 export const MAX_BYTES = 8 * 1024 * 1024
 const MAX_ROWS = 50000
 
@@ -137,6 +137,11 @@ export interface Breakdown {
   requests: bigint
 }
 
+/** Project the month-to-date daily mean without rounding the mean itself. */
+export function estimateAt(spent: bigint, through: number, day: number) {
+  return (spent * BigInt(day) + BigInt(Math.floor(through / 2))) / BigInt(through)
+}
+
 export function summarize(rows: Usage[], month: string, through: number, budget: bigint) {
   const days = daysIn(month)
   if (!/^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(month) || !Number.isInteger(through)
@@ -164,7 +169,7 @@ export function summarize(rows: Usage[], month: string, through: number, budget:
   return {
     spent, requests, remaining, days, daysLeft, through,
     cumulative: daily.map(value => (total += value)),
-    projection: (spent * BigInt(days) + BigInt(Math.floor(through / 2))) / BigInt(through),
+    projection: estimateAt(spent, through, days),
     perDay: daysLeft === 0 ? null : remaining <= 0n ? 0n : remaining / BigInt(daysLeft),
     models: Array.from(models.values()).sort((a, b) => a.cost > b.cost ? -1 : a.cost < b.cost ? 1 : 0)
   }

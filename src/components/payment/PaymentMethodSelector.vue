@@ -9,8 +9,9 @@
         :key="method.type"
         type="button"
         :disabled="!method.available"
+        :aria-pressed="selected === method.type"
         :class="[
-          'relative flex h-[60px] flex-col items-center justify-center rounded-lg border px-3 transition-all sm:flex-1',
+          'flex min-h-[60px] min-w-0 flex-col items-center justify-center rounded-lg border px-3 py-1 transition-all sm:flex-1',
           !method.available
             ? 'cursor-not-allowed border-gray-200 bg-gray-50 opacity-50 dark:border-neutral-800/60 dark:bg-neutral-800/50'
             : selected === method.type
@@ -19,16 +20,13 @@
         ]"
         @click="method.available && emit('select', method.type)"
       >
-        <span class="flex items-center gap-2">
-          <img :src="methodIcon(method.type)" :alt="t(`payment.methods.${method.type}`)" class="h-7 w-7 object-contain" />
-          <span class="flex flex-col items-start leading-none">
-            <span class="text-base font-semibold">{{ t(`payment.methods.${method.type}`) }}</span>
-            <span
-              v-if="method.fee_rate > 0"
-              class="text-[10px] tracking-wide text-neutral-500 dark:text-neutral-400"
-            >
-              {{ t('payment.fee') }} {{ method.fee_rate }}%
-            </span>
+        <span class="flex min-w-0 flex-col items-center gap-0.5 leading-tight">
+          <span class="text-base font-semibold">{{ t(`payment.methods.${method.type}`) }}</span>
+          <span
+            v-if="method.fee_rate > 0"
+            class="text-[10px] tracking-wide text-neutral-500 dark:text-neutral-400"
+          >
+            {{ t('payment.fee') }} {{ method.fee_rate }}%
           </span>
         </span>
       </button>
@@ -40,10 +38,6 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { METHOD_ORDER } from './providerConfig'
-import alipayIcon from '@/assets/icons/alipay.svg'
-import wxpayIcon from '@/assets/icons/wxpay.svg'
-import stripeIcon from '@/assets/icons/stripe.svg'
-import airwallexIcon from '@/assets/icons/airwallex.svg'
 
 export interface PaymentMethodOption {
   type: string
@@ -62,13 +56,6 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
-const METHOD_ICONS: Record<string, string> = {
-  alipay: alipayIcon,
-  wxpay: wxpayIcon,
-  stripe: stripeIcon,
-  airwallex: airwallexIcon,
-}
-
 const sortedMethods = computed(() => {
   const order: readonly string[] = METHOD_ORDER
   return [...props.methods].sort((a, b) => {
@@ -77,13 +64,6 @@ const sortedMethods = computed(() => {
     return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi)
   })
 })
-
-function methodIcon(type: string): string {
-  if (type.includes('alipay')) return METHOD_ICONS.alipay
-  if (type.includes('wxpay')) return METHOD_ICONS.wxpay
-  if (type === 'airwallex') return METHOD_ICONS.airwallex
-  return METHOD_ICONS[type] || alipayIcon
-}
 
 function methodSelectedClass(type: string): string {
   if (type.includes('alipay')) return 'border-[#02A9F1] bg-[#81a1c1] text-gray-900 shadow-sm dark:bg-[#81a1c1]/12 dark:text-neutral-500'

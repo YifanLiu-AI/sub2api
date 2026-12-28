@@ -35,16 +35,7 @@
         </template>
       </span>
       <!-- Checkmark -->
-      <svg
-        v-if="showCheckmark && selected"
-        class="h-4 w-4 shrink-0 text-neutral-300 dark:text-neutral-400"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        stroke-width="2"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
+      <span v-if="showCheckmark && selected">✓</span>
     </div>
   </div>
 </template>

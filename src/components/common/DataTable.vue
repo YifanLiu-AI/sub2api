@@ -76,6 +76,10 @@
             v-for="(column, index) in columns"
             :key="column.key"
             scope="col"
+            :tabindex="column.sortable ? 0 : undefined"
+            :aria-sort="column.sortable && sortKey === column.key ? (sortOrder === 'asc' ? 'ascending' : 'descending') : undefined"
+            @keydown.enter.self.prevent="column.sortable && handleSort(column.key)"
+            @keydown.space.self.prevent="column.sortable && handleSort(column.key)"
             :class="[
               'sticky-header-cell py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-400',
               getAdaptivePaddingClass(),
@@ -94,24 +98,8 @@
               <div class="flex items-center space-x-1">
                 <span>{{ column.label }}</span>
                 <span v-if="column.sortable" class="text-neutral-500">
-                  <svg
-                    v-if="sortKey === column.key"
-                    class="h-4 w-4"
-                    :class="{ 'rotate-180 transform': sortOrder === 'desc' }"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                  <svg v-else class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path
-                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                    />
-                  </svg>
+                  <span v-if="sortKey === column.key" aria-hidden="true">{{ sortOrder === 'desc' ? '↓' : '↑' }}</span>
+                  <span v-else aria-hidden="true">↕</span>
                 </span>
               </div>
             </slot>
@@ -876,7 +864,7 @@ tbody tr:hover .sticky-col {
 
 /* 常驻、不透明的滑块，无视鼠标是否 hover 都在那！ */
 .table-wrapper::-webkit-scrollbar-thumb {
-  background-color: rgba(107, 114, 128, 0.75) !important; 
+  background-color: rgba(107, 114, 128, 0.75) !important;
   border-radius: 6px !important;
   border: 2px solid transparent !important;
   background-clip: padding-box !important;

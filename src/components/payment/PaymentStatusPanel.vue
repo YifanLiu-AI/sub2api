@@ -40,9 +40,7 @@
       <div class="card p-6">
         <div class="flex flex-col items-center space-y-4 py-4">
           <div class="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-neutral-900">
-            <svg class="h-8 w-8 text-neutral-400 dark:text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <span aria-hidden="true">…</span>
           </div>
           <p class="text-lg font-bold text-neutral-100 dark:text-white">{{ t('payment.qr.cancelled') }}</p>
           <p class="text-sm text-neutral-500 dark:text-neutral-400">{{ t('payment.qr.cancelledDesc') }}</p>
@@ -56,9 +54,7 @@
       <div class="card p-6">
         <div class="flex flex-col items-center space-y-4 py-4">
           <div class="flex h-16 w-16 items-center justify-center rounded-full bg-[#ebcb8b] dark:bg-[#ebcb8b]/15">
-            <svg class="h-8 w-8 text-[#d08770]/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+            <span aria-hidden="true">!</span>
           </div>
           <p class="text-lg font-bold text-neutral-100 dark:text-white">{{ t('payment.qr.expired') }}</p>
           <p class="text-sm text-neutral-500 dark:text-neutral-400">{{ t('payment.qr.expiredDesc') }}</p>
@@ -74,14 +70,8 @@
       <div class="card p-6">
         <div class="flex flex-col items-center space-y-4">
           <p class="text-lg font-semibold text-neutral-100 dark:text-white">{{ scanTitle }}</p>
-          <div :class="['relative rounded-lg border-2 p-4', qrBorderClass]">
-            <canvas ref="qrCanvas" class="mx-auto"></canvas>
-            <!-- Brand logo overlay -->
-            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <span :class="['rounded-full p-2 shadow ring-2 ring-white', qrLogoBgClass]">
-                <img :src="isAlipay ? alipayIcon : wxpayIcon" alt="" class="h-5 w-5 brightness-0 invert" />
-              </span>
-            </div>
+          <div :class="['rounded-lg border-2 p-4', qrBorderClass]">
+            <canvas ref="qrCanvas" role="img" :aria-label="scanTitle" class="mx-auto"></canvas>
           </div>
           <p v-if="scanHint" class="text-center text-sm text-neutral-500 dark:text-neutral-400">{{ scanHint }}</p>
           <button v-if="payUrl" class="btn btn-secondary text-sm" @click="reopenPopup">
@@ -133,8 +123,6 @@ import { formatPaymentAmount, normalizePaymentCurrency } from '@/components/paym
 import type { PaymentOrder } from '@/types/payment'
 import Icon from '@/components/icons/Icon.vue'
 import QRCode from 'qrcode'
-import alipayIcon from '@/assets/icons/alipay.svg'
-import wxpayIcon from '@/assets/icons/wxpay.svg'
 
 const props = defineProps<{
   orderId: number
@@ -188,12 +176,6 @@ const qrBorderClass = computed(() => {
   if (isAlipay.value) return 'border-[#00AEEF] bg-[#81a1c1] dark:border-[#00AEEF]/70 dark:bg-[#81a1c1]/12'
   if (isWxpay.value) return 'border-[#2BB741] bg-[#a3be8c] dark:border-[#2BB741]/70 dark:bg-[#a3be8c]/12'
   return 'border-gray-200 bg-white dark:border-neutral-800/60 dark:bg-neutral-800'
-})
-
-const qrLogoBgClass = computed(() => {
-  if (isAlipay.value) return 'bg-[#00AEEF]'
-  if (isWxpay.value) return 'bg-[#2BB741]'
-  return 'bg-gray-400'
 })
 
 const scanTitle = computed(() => {

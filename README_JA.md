@@ -2,14 +2,9 @@
 
 **Campus · Care · Future** は、学生が学内プロジェクトのためにデザインした Sub2API の Vue 3 フロントエンドです。ダッシュボードで 1 週間の AI 利用状況を確認し、モデル別の費用を比べ、利用が増えた日の明細までたどれます。
 
-[![フロントエンドのチェック](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml/badge.svg)](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml)
-[![Vue 3](https://img.shields.io/badge/Vue-3-40785b)](src/views/HomeView.vue)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-316798)](tsconfig.json)
-[![pnpm](https://img.shields.io/badge/pnpm-10.33.0-995606)](pnpm-lock.yaml)
+[`フロントエンドのチェック`](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml)  [`Vue 3`](src/views/HomeView.vue)  [`TypeScript`](tsconfig.json)  [`pnpm`](pnpm-lock.yaml)
 
 [English](README.md) · [简体中文](README_CN.md) · 日本語
-
-[![青から緑へ変わる見出しを使った CCF のホーム画面](assets/screens/after-home.png)](src/views/HomeView.vue)
 
 [画面ガイド](#画面ガイド) · [ローカルで起動](#ローカルで起動) · [デザインの比較](#デザインの比較) · [製品要件](docs/PRD.md)
 
@@ -39,7 +34,7 @@ pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev --host 127.0.0.1
 ```
 
-Vite が表示するアドレスの `/home` を開きます。既定値は [127.0.0.1:3000/home](http://127.0.0.1:3000/home) です。独自のホーム画面を設定していないサイトでは CCF のデザインが表示されます。ワークスペースや最新の利用状況を見るには接続先のサイトが必要です。画面の構成だけを確認する場合は、下のスクリーンショットとローカルテストを利用できます。
+Vite が表示するアドレスの `/home` を開きます。既定値は [127.0.0.1:3000/home](http://127.0.0.1:3000/home) です。独自のホーム画面を設定していないサイトでは CCF のデザインが表示されます。ワークスペースや最新の利用状況を見るには接続先のサイトが必要です。画面の構成だけを確認する場合は、ローカルテストを利用できます。
 
 ```bash
 pnpm test:ui
@@ -51,16 +46,9 @@ pnpm preview --host 127.0.0.1
 
 ## デザインの比較
 
-元の画面構成を保ちながら、ホーム画面には Space Grotesk と Nord のグラデーションを採用しました。細い格子を敷いた暗い背景に、すりガラス調のヘッダー、サイドバー、カード、表を重ねています。
+ホーム画面は、テーマを指定するまでシステムの設定に従います。サービス一覧と Python の例はパソコンでは横並び、スマートフォンでは縦並びになります。従来の数値は表示例です。実際の利用状況はダッシュボードで確認できます。
 
-| ダッシュボード | 利用履歴 |
-| --- | --- |
-| [![CCF ダッシュボード](assets/screens/after-dashboard.png)](assets/screens/before-dashboard.png) | [![CCF 利用履歴](assets/screens/after-usage.png)](assets/screens/before-usage.png) |
-| [変更前](assets/screens/before-dashboard.png) · [変更後](assets/screens/after-dashboard.png) | [変更前](assets/screens/before-usage.png) · [変更後](assets/screens/after-usage.png) |
-
-[ホームとチャネルの比較](docs/campus-ui.md) · [共通スタイル](src/style.css) · [レイアウト](src/components/layout/) · [グラフ](src/components/charts/)
-
-画像は画面をリニューアルした当時のものです。既定のホーム画面に表示される指標は固定の表示例です。実際の利用状況はダッシュボードで確認できます。
+[画面の確認](docs/campus-ui.md) · [共通スタイル](src/style.css) · [レイアウト](src/components/layout/) · [グラフ](src/components/charts/)
 
 ## 月末までの予算を試算する
 

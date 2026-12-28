@@ -54,6 +54,9 @@
               <tr
                 class="border-t border-gray-100 transition-colors dark:border-gray-700"
                 :class="group.group_id > 0 ? 'cursor-pointer hover:bg-[#161616]/40' : ''"
+                :tabindex="group.group_id > 0 ? 0 : undefined"
+                @keydown.enter.self.prevent="group.group_id > 0 && toggleBreakdown('group', group.group_id)"
+                @keydown.space.self.prevent="group.group_id > 0 && toggleBreakdown('group', group.group_id)"
                 @click="group.group_id > 0 && toggleBreakdown('group', group.group_id)"
               >
                 <td
@@ -62,8 +65,8 @@
                   :title="group.group_name || String(group.group_id)"
                 >
                   <span class="inline-flex items-center gap-1">
-                    <svg v-if="group.group_id > 0 && expandedKey === `group-${group.group_id}`" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    <svg v-else-if="group.group_id > 0" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    <span v-if="group.group_id > 0 && expandedKey === `group-${group.group_id}`" aria-hidden="true">−</span>
+                    <span v-else-if="group.group_id > 0" aria-hidden="true">+</span>
                     {{ group.group_name || t('admin.dashboard.noGroup') }}
                   </span>
                 </td>

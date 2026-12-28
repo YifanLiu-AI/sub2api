@@ -112,6 +112,7 @@
           <template #cell-group="{ row }">
             <div class="group/dropdown relative">
               <button
+                :aria-expanded="groupSelectorKeyId === row.id"
                 :ref="(el) => setGroupButtonRef(row.id, el)"
                 @click="openGroupSelector(row)"
                 class="-mx-2 -my-1 flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 transition-all duration-200 hover:bg-neutral-800"
@@ -129,19 +130,7 @@
                   t('keys.noGroup')
                 }}</span>
                 <span class="text-xs text-neutral-400/80">{{ t('keys.selectGroup') }}</span>
-                <svg
-                  class="h-3.5 w-3.5 text-neutral-400/70 opacity-60 transition-opacity group-hover/dropdown:opacity-100"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9"
-                  />
-                </svg>
+                <span aria-hidden="true">{{ groupSelectorKeyId === row.id ? '▴' : '▾' }}</span>
               </button>
             </div>
           </template>
@@ -858,32 +847,13 @@
             {{ t('common.cancel') }}
           </button>
           <button
+            :aria-busy="submitting"
             form="key-form"
             type="submit"
             :disabled="submitting"
             class="btn btn-primary"
             data-tour="key-form-submit"
           >
-            <svg
-              v-if="submitting"
-              class="-ml-1 mr-2 h-4 w-4 animate-spin"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"
-              ></circle>
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-              ></path>
-            </svg>
             {{
               submitting
                 ? t('keys.saving')
@@ -1005,13 +975,11 @@
         <!-- Search box -->
         <div class="border-b border-gray-100 p-2 dark:border-neutral-800/60">
           <div class="relative">
-            <svg class="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
             <input
               v-model="groupSearchQuery"
+              :aria-label="t('keys.searchGroup')"
               type="text"
-              class="w-full rounded-lg border border-gray-200 bg-gray-50 py-1.5 pl-8 pr-3 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-neutral-600/60 focus:ring-1 focus:ring-neutral-500 dark:border-neutral-800/60 dark:bg-neutral-900 dark:text-white dark:placeholder-gray-500 dark:focus:border-neutral-600 dark:focus:ring-neutral-600"
+              class="w-full rounded-lg border border-gray-200 bg-gray-50 py-1.5 px-3 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-neutral-600/60 focus:ring-1 focus:ring-neutral-500 dark:border-neutral-800/60 dark:bg-neutral-900 dark:text-white dark:placeholder-gray-500 dark:focus:border-neutral-600 dark:focus:ring-neutral-600"
               :placeholder="t('keys.searchGroup')"
               @click.stop
             />

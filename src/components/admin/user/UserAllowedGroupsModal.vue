@@ -14,10 +14,7 @@
 
       <!-- 加载状态 -->
       <div v-if="loading" class="flex justify-center py-12">
-        <svg class="h-10 w-10 animate-spin text-neutral-500" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>
+        <span role="status" class="text-sm">{{ t('common.loading') }}</span>
       </div>
 
       <div v-else class="space-y-6">
@@ -42,15 +39,14 @@
                 <div class="flex-shrink-0">
                   <label class="relative flex h-6 w-6 cursor-pointer items-center justify-center">
                     <input
+                      :aria-label="config.groupName"
                       type="checkbox"
                       :checked="config.isSelected"
                       @change="toggleExclusiveGroup(config.groupId)"
                       class="peer sr-only"
                     />
-                    <div class="h-5 w-5 rounded-md border-2 border-gray-300 transition-all peer-checked:border-neutral-600/60 peer-checked:bg-[#81a1c1] dark:border-neutral-700/60 peer-checked:dark:border-neutral-700/50">
-                      <svg v-if="config.isSelected" class="h-full w-full text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
+                    <div class="flex h-5 w-5 items-center justify-center peer-focus-visible:outline peer-focus-visible:outline-offset-2 rounded-md border-2 border-gray-300 transition-all peer-checked:border-neutral-600/60 peer-checked:bg-[#81a1c1] dark:border-neutral-700/60 peer-checked:dark:border-neutral-700/50">
+                      <span v-if="config.isSelected" aria-hidden="true" class="leading-none text-neutral-950 dark:text-white">✓</span>
                     </div>
                   </label>
                 </div>
@@ -110,9 +106,7 @@
                 <!-- 复选框（禁用状态） -->
                 <div class="flex-shrink-0">
                   <div class="flex h-5 w-5 items-center justify-center rounded-md border-2 border-[#a3be8c]/20 bg-[#a3be8c] dark:border-[#a3be8c]/25 dark:bg-[#a3be8c]/12">
-                    <svg class="h-full w-full text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
+                    <span aria-hidden="true">✓</span><span class="sr-only">{{ t('common.enabled') }}</span>
                   </div>
                 </div>
 
@@ -153,11 +147,6 @@
 
         <!-- 无分组提示 -->
         <div v-if="groups.length === 0" class="flex flex-col items-center justify-center py-12 text-center">
-          <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-neutral-900">
-            <svg class="h-8 w-8 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-            </svg>
-          </div>
           <p class="text-neutral-500 dark:text-neutral-400">{{ t('common.noGroupsAvailable') }}</p>
         </div>
       </div>
@@ -166,11 +155,9 @@
     <template #footer>
       <div class="flex justify-end gap-3">
         <button @click="$emit('close')" class="btn btn-secondary px-5">{{ t('common.cancel') }}</button>
-        <button @click="handleSave" :disabled="submitting" class="btn btn-primary px-6">
-          <svg v-if="submitting" class="-ml-1 mr-2 h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
+        <button
+          :aria-busy="submitting" @click="handleSave" :disabled="submitting" class="btn btn-primary px-6">
+          <span v-if="submitting" aria-hidden="true">…</span>
           {{ submitting ? t('common.saving') : t('common.save') }}
         </button>
       </div>

@@ -46,28 +46,27 @@ onUnmounted(() => {
 <style scoped>
 /* 桌面端：Flexbox 布局 */
 .table-page-layout {
-  @apply flex flex-col gap-6;
+  @apply flex min-w-0 max-w-full flex-col gap-6;
   height: calc(100vh - 64px - 4rem); /* 减去 header + lg:p-8 的上下padding */
 }
 
 .layout-section-fixed {
-  @apply flex-shrink-0;
+  @apply min-w-0 flex-shrink-0;
 }
 
 .layout-section-scrollable {
-  @apply flex-1 min-h-0 flex flex-col;
+  @apply flex-1 min-h-0 min-w-0 flex flex-col;
 }
 
 /* 表格滚动容器 - 增强版表体滚动方案 */
 .table-scroll-container {
-  @apply flex flex-col overflow-hidden h-full rounded-2xl border border-neutral-800/60;
-  background-color: var(--glass-card);
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  @apply flex min-w-0 max-w-full flex-col overflow-auto h-full rounded-2xl border;
+  background-color: var(--navigation-paper, var(--glass-card));
+  border-color: var(--navigation-line);
 }
 
 .table-scroll-container :deep(.table-wrapper) {
-  @apply flex-1 overflow-x-auto overflow-y-auto;
+  @apply min-w-0 max-w-full flex-1 overflow-auto;
   /* 确保横向滚动条显示在最底部 */
   scrollbar-gutter: stable;
 }
@@ -79,7 +78,7 @@ onUnmounted(() => {
 }
 
 .table-scroll-container :deep(thead) {
-  background-color: rgb(10 10 10 / 0.30);
+  background-color: var(--navigation-hover);
 }
 
 .table-scroll-container :deep(tbody) {
@@ -87,16 +86,24 @@ onUnmounted(() => {
 }
 
 .table-scroll-container :deep(th) {
-  @apply px-5 py-4 text-left text-sm font-medium text-neutral-400 border-b border-neutral-800/60;
+  @apply px-5 py-4 text-left text-sm font-medium border-b;
+  color: var(--navigation-muted);
+  border-color: var(--navigation-line);
 }
 
 .table-scroll-container :deep(td) {
-  @apply px-5 py-4 text-sm text-neutral-300 border-b border-neutral-800/60;
+  @apply px-5 py-4 text-sm border-b;
+  color: var(--navigation-ink);
+  border-color: var(--navigation-line);
 }
 
-/* 移动端：恢复正常滚动 */
+/* Keep wide columns scrollable without widening the whole page. */
+.table-page-layout.mobile-mode {
+  height: auto;
+}
+
 .table-page-layout.mobile-mode .table-scroll-container {
-  @apply h-auto overflow-visible border-none shadow-none bg-transparent;
+  @apply h-auto overflow-x-auto border-none shadow-none bg-transparent;
 }
 
 .table-page-layout.mobile-mode .layout-section-scrollable {
@@ -104,12 +111,15 @@ onUnmounted(() => {
 }
 
 .table-page-layout.mobile-mode .table-scroll-container :deep(.table-wrapper) {
-  @apply overflow-visible;
+  @apply flex-none overflow-x-auto;
 }
 
 .table-page-layout.mobile-mode .table-scroll-container :deep(table) {
   @apply flex-none;
   display: table;
   min-width: 100%;
+}
+.table-page-layout.mobile-mode .table-scroll-container :deep(:is(th,td)) {
+  padding-inline: .8rem;
 }
 </style>

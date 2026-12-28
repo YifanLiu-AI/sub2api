@@ -222,8 +222,9 @@
         <div v-if="showRenewalModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" @click.self="closeRenewalModal">
           <div class="relative w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-neutral-800/60 dark:bg-[#0d0d0d]">
             <!-- Close button -->
-            <button class="absolute right-4 top-4 rounded-lg p-1 text-neutral-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-neutral-900 dark:hover:text-neutral-500" @click="closeRenewalModal">
-              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            <button class="absolute right-4 top-4 min-h-7 min-w-7 text-xl rounded-lg p-1 text-neutral-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-neutral-900 dark:hover:text-neutral-500" @click="closeRenewalModal">
+              <span aria-hidden="true">×</span>
+              <span class="sr-only">{{ t('common.close') }}</span>
             </button>
             <h3 class="mb-4 text-lg font-semibold text-neutral-100 dark:text-white">{{ t('payment.selectPlan') }}</h3>
             <div class="space-y-4">

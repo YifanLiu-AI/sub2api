@@ -129,21 +129,6 @@
               <span class="text-xs font-medium text-neutral-500 dark:text-neutral-400">{{
                 t('admin.accounts.stats.avgDailyRequests')
               }}</span>
-              <div class="rounded-lg bg-[#b48ead]/12 p-1.5 dark:bg-[#b48ead]/12">
-                <svg
-                  class="h-4 w-4 text-[#b48ead]/80 dark:text-[#b48ead]"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"
-                  />
-                </svg>
-              </div>
             </div>
             <p class="text-2xl font-bold text-neutral-100 dark:text-white">
               {{ formatNumber(Math.round(stats.summary.avg_daily_requests)) }}

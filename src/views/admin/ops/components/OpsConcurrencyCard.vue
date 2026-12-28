@@ -343,37 +343,32 @@ watch(
 <template>
   <div class="flex h-full flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5 dark:bg-neutral-800 dark:ring-dark-700">
     <!-- 头部 -->
-    <div class="mb-4 flex shrink-0 items-center justify-between gap-3">
+    <div class="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3">
       <h3 class="flex items-center gap-2 text-sm font-bold text-neutral-100 dark:text-white">
-        <svg class="h-4 w-4 text-[#81a1c1]/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
         {{ t('admin.ops.concurrency.title') }}
       </h3>
       <div class="flex items-center gap-2">
         <!-- 用户视图切换按钮 -->
         <button
-          class="flex items-center justify-center rounded-lg px-2 py-1 transition-colors"
+          :aria-pressed="showByUser"
+          class="flex items-center justify-center rounded-lg px-2 py-1 text-xs transition-colors"
           :class="showByUser
             ? 'bg-[#81a1c1] text-white dark:bg-[#81a1c1]/12 dark:text-[#81a1c1]'
             : 'bg-gray-100 text-neutral-500 hover:bg-gray-200 hover:text-neutral-400 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-dark-600 dark:hover:text-neutral-400'"
           :title="showByUser ? t('admin.ops.concurrency.switchToPlatform') : t('admin.ops.concurrency.switchToUser')"
           @click="showByUser = !showByUser"
         >
-          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
+          {{ t('admin.ops.concurrency.byUser') }}
         </button>
         <!-- 刷新按钮 -->
         <button
+          :aria-busy="loading"
           class="flex items-center gap-1 rounded-lg bg-gray-100 px-2 py-1 text-[11px] font-semibold text-gray-700 transition-colors hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-dark-600"
           :disabled="loading"
           :title="t('common.refresh')"
           @click="loadData"
         >
-          <svg class="h-3 w-3" :class="{ 'animate-spin': loading }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
+          {{ loading ? t('common.loading') : t('common.refresh') }}
         </button>
       </div>
     </div>
@@ -473,14 +468,7 @@ watch(
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]">
             <!-- 账号统计 -->
             <div class="flex items-center gap-1">
-              <svg class="h-3 w-3 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                />
-              </svg>
+              {{ t('nav.accounts') }}
               <span class="text-gray-600 dark:text-neutral-300">
                 <span class="font-bold text-[#a3be8c]/80 dark:text-[#a3be8c]">{{ row.available_accounts }}</span
                 >/{{ row.total_accounts }}
@@ -536,41 +524,26 @@ watch(
                 v-if="row.is_available"
                 class="inline-flex items-center gap-1 rounded bg-[#a3be8c]/12 px-1.5 py-0.5 text-[10px] font-medium text-white dark:bg-[#a3be8c]/12 dark:text-[#a3be8c]"
               >
-                <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                </svg>
                 {{ t('admin.ops.accountAvailability.available') }}
               </span>
               <span
                 v-else-if="row.is_rate_limited"
                 class="inline-flex items-center gap-1 rounded bg-[#ebcb8b] px-1.5 py-0.5 text-[10px] font-medium text-[#d08770] dark:bg-[#ebcb8b]/15 dark:text-[#ebcb8b]"
               >
-                <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+                {{ t('admin.accounts.status.rateLimited') }}
                 {{ formatDuration(row.rate_limit_remaining_sec || 0) }}
               </span>
               <span
                 v-else-if="row.is_overloaded"
                 class="inline-flex items-center gap-1 rounded bg-[#bf616a]/12 px-1.5 py-0.5 text-[10px] font-medium text-white dark:bg-[#bf616a]/12 dark:text-[#bf616a]"
               >
-                <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                  />
-                </svg>
+                {{ t('admin.accounts.status.overloaded') }}
                 {{ formatDuration(row.overload_remaining_sec || 0) }}
               </span>
               <span
                 v-else-if="row.has_error"
                 class="inline-flex items-center gap-1 rounded bg-[#bf616a]/12 px-1.5 py-0.5 text-[10px] font-medium text-white dark:bg-[#bf616a]/12 dark:text-[#bf616a]"
               >
-                <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
                 {{ t('admin.ops.accountAvailability.accountError') }}
               </span>
               <span

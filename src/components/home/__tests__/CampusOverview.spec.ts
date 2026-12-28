@@ -17,16 +17,30 @@ describe('Campus home', () => {
     const page = render('en')
     const sections = page.findAll('section')
     expect(sections.map(section => section.get('h2').text())).toEqual([
-      'Service overview', 'Features'
+      'Service overview', 'Services'
     ])
     for (const section of sections) {
       expect(section.attributes('aria-labelledby')).toBe(section.get('h2').attributes('id'))
     }
-    expect(sections[0].findAll('.card')).toHaveLength(4)
+    expect(sections[0].findAll('dt')).toHaveLength(4)
     expect(sections[1].findAll('h3').map(title => title.text())).toEqual([
-      'OpenAI-compatible', 'Built for students', 'All major models', 'Usage monitoring'
+      'OpenAI-compatible', 'Campus projects', 'Model catalogue', 'Usage monitoring'
     ])
-    expect(sections[1].findAll('svg[aria-hidden=true]')).toHaveLength(4)
+    expect(sections[0].get('summary').text()).toMatch(/not live/)
+    expect(sections[0].get('details').attributes('open')).toBeUndefined()
+    expect(sections[0].findAll('dd').map(item => item.text())).toEqual([
+      '99.9%', '<200ms', '10+', '24/7'
+    ])
+    expect(page.find('svg').exists()).toBe(false)
+    expect(page.text()).not.toContain('All systems operational')
+  })
+
+  it('translates the service list and distinguishes example numbers from telemetry', () => {
+    const page = render('zh-CN')
+    expect(page.get('summary').text()).toContain('非实时')
+    expect(page.get('dl').text()).toContain('可用率')
+    expect(page.findAll('h3').map(item => item.text())).toContain('用量明细')
+    expect(page.findAll('h3')).toHaveLength(4)
   })
 
   it('keeps the CCF motto when the displayed site name changes', async () => {

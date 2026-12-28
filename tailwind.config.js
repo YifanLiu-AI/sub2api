@@ -46,10 +46,10 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
-        headline: ['Space Grotesk', 'Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+        sans: ['var(--ccf-serif)'],
+        body: ['var(--ccf-serif)'],
+        headline: ['var(--ccf-serif)'],
+        mono: ['Menlo', 'ui-monospace', 'SFMono-Regular', 'Monaco', 'Consolas', 'monospace']
       },
       boxShadow: {
         glass: '0 18px 48px rgba(0, 0, 0, 0.5)',

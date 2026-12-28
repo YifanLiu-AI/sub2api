@@ -35,9 +35,10 @@
             class="toc-sidebar"
           >
             <div class="toc-header">
-              <span class="toc-title">目录</span>
+              <span class="toc-title">{{ locale === 'zh' ? '目录' : 'Contents' }}</span>
               <button class="toc-close-btn" @click="tocVisible = false">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                <span aria-hidden="true">×</span>
+                <span class="sr-only">{{ t('common.close') }}</span>
               </button>
             </div>
             <nav class="toc-nav">
@@ -46,6 +47,7 @@
                 :key="item.id"
                 :href="'#' + item.id"
                 class="toc-item"
+                :aria-current="activeHeadingId === item.id ? 'location' : undefined"
                 :class="[
                   `toc-level-${item.level}`,
                   { 'toc-active': activeHeadingId === item.id }
@@ -63,8 +65,7 @@
             class="toc-toggle-btn"
             @click="tocVisible = true"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-            <span class="ml-1 text-xs">目录</span>
+            {{ locale === 'zh' ? '目录' : 'Contents' }}
           </button>
 
           <!-- Content -->
@@ -408,7 +409,7 @@ onUnmounted(() => {
 }
 
 .toc-close-btn {
-  @apply p-1 rounded text-gray-400 hover:text-gray-600 dark:hover:text-neutral-200 hover:bg-gray-200 dark:hover:bg-dark-600 transition-colors;
+  @apply min-w-7 min-h-7 p-1 rounded text-lg text-gray-400 hover:text-gray-600 dark:hover:text-neutral-200 hover:bg-gray-200 dark:hover:bg-dark-600 transition-colors;
 }
 
 .toc-nav {

@@ -9,11 +9,12 @@ const componentSource = readFileSync(componentPath, 'utf8')
 const stylePath = resolve(dirname(fileURLToPath(import.meta.url)), '../../../style.css')
 const styleSource = readFileSync(stylePath, 'utf8')
 
-describe('AppSidebar custom SVG styles', () => {
-  it('does not override uploaded SVG fill or stroke colors', () => {
-    expect(componentSource).toContain('.sidebar-svg-icon {')
-    expect(componentSource).toContain('color: currentColor;')
-    expect(componentSource).toContain('display: block;')
+describe('AppSidebar text navigation', () => {
+  it('uses menu labels instead of loading or drawing custom artwork', () => {
+    expect(componentSource).not.toMatch(/<svg|\bh\(\s*['"]svg['"]|v-html|icon_svg/)
+    expect(componentSource).toContain(':aria-label="item.label"')
+    expect(componentSource).toContain('label: item.label')
+    expect(componentSource).toContain('label: cm.label')
     expect(componentSource).not.toContain('stroke: currentColor;')
     expect(componentSource).not.toContain('fill: none;')
   })

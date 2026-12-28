@@ -95,31 +95,12 @@
                   {{ t("admin.settings.adminApiKey.notConfigured") }}
                 </span>
                 <button
+                  :aria-busy="adminApiKeyOperating"
                   type="button"
                   @click="createAdminApiKey"
                   :disabled="adminApiKeyOperating"
                   class="btn btn-primary btn-sm"
                 >
-                  <svg
-                    v-if="adminApiKeyOperating"
-                    class="mr-1 h-4 w-4 animate-spin"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      class="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      stroke-width="4"
-                    ></circle>
-                    <path
-                      class="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    ></path>
-                  </svg>
                   {{
                     adminApiKeyOperating
                       ? t("admin.settings.adminApiKey.creating")
@@ -268,31 +249,12 @@
                   class="flex justify-end border-t border-gray-100 pt-4 dark:border-neutral-800/60"
                 >
                   <button
+                    :aria-busy="overloadCooldownSaving"
                     type="button"
                     @click="saveOverloadCooldownSettings"
                     :disabled="overloadCooldownSaving"
                     class="btn btn-primary btn-sm"
                   >
-                    <svg
-                      v-if="overloadCooldownSaving"
-                      class="mr-1 h-4 w-4 animate-spin"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        class="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        stroke-width="4"
-                      ></circle>
-                      <path
-                        class="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      ></path>
-                    </svg>
                     {{
                       overloadCooldownSaving
                         ? t("common.saving")
@@ -375,31 +337,12 @@
                   class="flex justify-end border-t border-gray-100 pt-4 dark:border-neutral-800/60"
                 >
                   <button
+                    :aria-busy="rateLimit429CooldownSaving"
                     type="button"
                     @click="saveRateLimit429CooldownSettings"
                     :disabled="rateLimit429CooldownSaving"
                     class="btn btn-primary btn-sm"
                   >
-                    <svg
-                      v-if="rateLimit429CooldownSaving"
-                      class="mr-1 h-4 w-4 animate-spin"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        class="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        stroke-width="4"
-                      ></circle>
-                      <path
-                        class="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      ></path>
-                    </svg>
                     {{
                       rateLimit429CooldownSaving
                         ? t("common.saving")
@@ -555,31 +498,12 @@
                   class="flex justify-end border-t border-gray-100 pt-4 dark:border-neutral-800/60"
                 >
                   <button
+                    :aria-busy="streamTimeoutSaving"
                     type="button"
                     @click="saveStreamTimeoutSettings"
                     :disabled="streamTimeoutSaving"
                     class="btn btn-primary btn-sm"
                   >
-                    <svg
-                      v-if="streamTimeoutSaving"
-                      class="mr-1 h-4 w-4 animate-spin"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        class="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        stroke-width="4"
-                      ></circle>
-                      <path
-                        class="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      ></path>
-                    </svg>
                     {{
                       streamTimeoutSaving
                         ? t("common.saving")
@@ -727,19 +651,8 @@
                         "
                         class="btn btn-ghost btn-xs text-[#bf616a]/80 hover:text-red-400/80"
                       >
-                        <svg
-                          class="h-4 w-4"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M6 18L18 6M6 6l12 12"
-                          />
-                        </svg>
+                        <span aria-hidden="true">×</span>
+                        <span class="sr-only">{{ t('common.delete') }}</span>
                       </button>
                     </div>
                     <button
@@ -757,31 +670,12 @@
                   class="flex justify-end border-t border-gray-100 pt-4 dark:border-neutral-800/60"
                 >
                   <button
+                    :aria-busy="rectifierSaving"
                     type="button"
                     @click="saveRectifierSettings"
                     :disabled="rectifierSaving"
                     class="btn btn-primary btn-sm"
                   >
-                    <svg
-                      v-if="rectifierSaving"
-                      class="mr-1 h-4 w-4 animate-spin"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        class="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        stroke-width="4"
-                      ></circle>
-                      <path
-                        class="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      ></path>
-                    </svg>
                     {{
                       rectifierSaving ? t("common.saving") : t("common.save")
                     }}
@@ -934,19 +828,8 @@
                         @click="rule.model_whitelist!.splice(index, 1)"
                         class="shrink-0 rounded p-1 text-[#bf616a]/80 transition-colors hover:bg-[#bf616a] hover:text-red-400/70 dark:hover:bg-[#bf616a]/15"
                       >
-                        <svg
-                          class="h-4 w-4"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          stroke-width="2"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M6 18L18 6M6 6l12 12"
-                          />
-                        </svg>
+                        <span aria-hidden="true">×</span>
+                        <span class="sr-only">{{ t('common.delete') }}</span>
                       </button>
                     </div>
                     <!-- Add pattern button -->
@@ -958,19 +841,6 @@
                       "
                       class="mb-2 inline-flex items-center gap-1 text-xs text-neutral-300 transition-colors hover:text-neutral-200 dark:text-neutral-400 dark:hover:text-neutral-300"
                     >
-                      <svg
-                        class="h-3.5 w-3.5"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M12 4v16m8-8H4"
-                        />
-                      </svg>
                       {{ t("admin.settings.betaPolicy.addModelPattern") }}
                     </button>
                     <!-- Common pattern chips -->
@@ -1036,31 +906,12 @@
                   class="flex justify-end border-t border-gray-100 pt-4 dark:border-neutral-800/60"
                 >
                   <button
+                    :aria-busy="betaPolicySaving"
                     type="button"
                     @click="saveBetaPolicySettings"
                     :disabled="betaPolicySaving"
                     class="btn btn-primary btn-sm"
                   >
-                    <svg
-                      v-if="betaPolicySaving"
-                      class="mr-1 h-4 w-4 animate-spin"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        class="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        stroke-width="4"
-                      ></circle>
-                      <path
-                        class="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      ></path>
-                    </svg>
                     {{
                       betaPolicySaving ? t("common.saving") : t("common.save")
                     }}
@@ -1112,19 +963,8 @@
                     class="rounded p-1 text-[#bf616a]/80 transition-colors hover:bg-[#bf616a] hover:text-red-400/70 dark:hover:bg-[#bf616a]/15"
                     :title="t('admin.settings.openaiFastPolicy.removeRule')"
                   >
-                    <svg
-                      class="h-4 w-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M6 18L18 6M6 6l12 12"
-                      />
-                    </svg>
+                    <span aria-hidden="true">×</span>
+                    <span class="sr-only">{{ t('admin.settings.openaiFastPolicy.removeRule') }}</span>
                   </button>
                 </div>
 
@@ -1241,19 +1081,8 @@
                       "
                       class="shrink-0 rounded p-1 text-[#bf616a]/80 transition-colors hover:bg-[#bf616a] hover:text-red-400/70 dark:hover:bg-[#bf616a]/15"
                     >
-                      <svg
-                        class="h-4 w-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M6 18L18 6M6 6l12 12"
-                        />
-                      </svg>
+                      <span aria-hidden="true">×</span>
+                      <span class="sr-only">{{ t('common.delete') }}</span>
                     </button>
                   </div>
                   <button
@@ -1261,19 +1090,6 @@
                     @click="addOpenAIFastPolicyModelPattern(rule)"
                     class="mb-2 inline-flex items-center gap-1 text-xs text-neutral-300 transition-colors hover:text-neutral-200 dark:text-neutral-400 dark:hover:text-neutral-300"
                   >
-                    <svg
-                      class="h-3.5 w-3.5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M12 4v16m8-8H4"
-                      />
-                    </svg>
                     {{ t("admin.settings.openaiFastPolicy.addModelPattern") }}
                   </button>
                 </div>
@@ -1327,19 +1143,6 @@
                   @click="addOpenAIFastPolicyRule"
                   class="btn btn-secondary btn-sm inline-flex items-center gap-1"
                 >
-                  <svg
-                    class="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M12 4v16m8-8H4"
-                    />
-                  </svg>
                   {{ t("admin.settings.openaiFastPolicy.addRule") }}
                 </button>
                 <p class="mt-2 text-xs text-neutral-400 dark:text-neutral-500">
@@ -3882,24 +3685,18 @@
                 >
                   <!-- Collapsible header -->
                   <div
-                    class="flex cursor-pointer items-center justify-between px-4 py-3"
+                    class="flex flex-wrap cursor-pointer items-center justify-between gap-2 px-4 py-3"
                     @click="toggleProviderExpand(pIdx)"
                   >
-                    <div class="flex items-center gap-3">
-                      <svg
-                        class="h-4 w-4 text-neutral-400 transition-transform"
-                        :class="{ 'rotate-90': expandedProviders[pIdx] }"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        class="min-h-7 min-w-7 rounded text-sm"
+                        :aria-expanded="!!expandedProviders[pIdx]"
+                        :aria-label="expandedProviders[pIdx] ? t('common.collapse') : t('common.expand')"
                       >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
+                        {{ expandedProviders[pIdx] ? '−' : '+' }}
+                      </button>
                       <Select
                         v-model="provider.type"
                         :options="[
@@ -3961,7 +3758,7 @@
                           class="input w-full text-sm"
                           :class="
                             provider.api_key || provider.api_key_configured
-                              ? 'pr-16'
+                              ? 'pr-28'
                               : ''
                           "
                           :placeholder="
@@ -3990,40 +3787,8 @@
                             "
                             @click="apiKeyVisible[pIdx] = !apiKeyVisible[pIdx]"
                           >
-                            <svg
-                              v-if="!apiKeyVisible[pIdx]"
-                              class="h-4 w-4"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                              />
-                              <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                              />
-                            </svg>
-                            <svg
-                              v-else
-                              class="h-4 w-4"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"
-                              />
-                            </svg>
+                            <span v-if="!apiKeyVisible[pIdx]" class="text-xs">{{ t('admin.settings.webSearchEmulation.showApiKey') }}</span>
+                            <span v-else class="text-xs">{{ t('admin.settings.webSearchEmulation.hideApiKey') }}</span>
                           </button>
                           <button
                             type="button"
@@ -4038,19 +3803,7 @@
                             :disabled="!provider.api_key"
                             @click="copyApiKey(pIdx)"
                           >
-                            <svg
-                              class="h-4 w-4"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                              />
-                            </svg>
+                            <span class="text-xs">{{ t('admin.settings.webSearchEmulation.copyApiKey') }}</span>
                           </button>
                         </div>
                       </div>
@@ -4426,19 +4179,8 @@
                         class="rounded p-1 text-[#bf616a]/80 hover:bg-[#bf616a] hover:text-red-400/70 dark:hover:bg-[#bf616a]/15"
                         @click="removeEndpoint(index)"
                       >
-                        <svg
-                          class="h-4 w-4"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          stroke-width="2"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                          />
-                        </svg>
+                        <span aria-hidden="true">×</span>
+                        <span class="sr-only">{{ t('common.delete') }}</span>
                       </button>
                     </div>
                     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -4508,19 +4250,6 @@
                   class="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-300 px-4 py-2.5 text-sm text-neutral-500 transition-colors hover:border-neutral-500 hover:text-neutral-200 dark:border-neutral-800/60 dark:text-neutral-400 dark:hover:border-neutral-500 dark:hover:text-neutral-300"
                   @click="addEndpoint"
                 >
-                  <svg
-                    class="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M12 4v16m8-8H4"
-                    />
-                  </svg>
                   {{ t("admin.settings.site.customEndpoints.add") }}
                 </button>
               </div>
@@ -4653,19 +4382,8 @@
                       :title="t('admin.settings.customMenu.moveUp')"
                       @click="moveMenuItem(index, -1)"
                     >
-                      <svg
-                        class="h-4 w-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M5 15l7-7 7 7"
-                        />
-                      </svg>
+                      <span aria-hidden="true">↑</span>
+                      <span class="sr-only">{{ t('admin.settings.customMenu.moveUp') }}</span>
                     </button>
                     <!-- Move down -->
                     <button
@@ -4675,19 +4393,8 @@
                       :title="t('admin.settings.customMenu.moveDown')"
                       @click="moveMenuItem(index, 1)"
                     >
-                      <svg
-                        class="h-4 w-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
+                      <span aria-hidden="true">↓</span>
+                      <span class="sr-only">{{ t('admin.settings.customMenu.moveDown') }}</span>
                     </button>
                     <!-- Delete -->
                     <button
@@ -4696,19 +4403,8 @@
                       :title="t('admin.settings.customMenu.remove')"
                       @click="removeMenuItem(index)"
                     >
-                      <svg
-                        class="h-4 w-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                        />
-                      </svg>
+                      <span aria-hidden="true">×</span>
+                      <span class="sr-only">{{ t('admin.settings.customMenu.remove') }}</span>
                     </button>
                   </div>
                 </div>
@@ -4790,19 +4486,6 @@
                 class="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-300 py-3 text-sm text-neutral-500 transition-colors hover:border-neutral-500 hover:text-neutral-200 dark:border-neutral-800/60 dark:text-neutral-400 dark:hover:border-neutral-500 dark:hover:text-neutral-300"
                 @click="addMenuItem"
               >
-                <svg
-                  class="h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
                 {{ t("admin.settings.customMenu.add") }}
               </button>
             </div>
@@ -5552,19 +5235,6 @@
                   rel="noopener noreferrer"
                   class="ml-2 inline-flex items-center text-neutral-300 hover:text-neutral-200 dark:text-neutral-400 dark:hover:text-neutral-300"
                 >
-                  <svg
-                    class="mr-0.5 h-3.5 w-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                    />
-                  </svg>
                   {{ t("admin.settings.payment.configGuide") }}
                 </a>
               </p>
@@ -5958,19 +5628,6 @@
                       class="ml-1 text-neutral-500 hover:text-neutral-200 dark:text-neutral-400 dark:hover:text-neutral-300"
                     >
                       {{ t("admin.settings.payment.findProvider") }}
-                      <svg
-                        class="mb-0.5 ml-0.5 inline h-3 w-3"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                        />
-                      </svg>
                     </a>
                   </p>
                 </div>
@@ -6062,31 +5719,12 @@
                 </p>
               </div>
               <button
+                :aria-busy="testingSmtp"
                 type="button"
                 @click="testSmtpConnection"
                 :disabled="testingSmtp || loadFailed"
                 class="btn btn-secondary btn-sm"
               >
-                <svg
-                  v-if="testingSmtp"
-                  class="h-4 w-4 animate-spin"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    class="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    stroke-width="4"
-                  ></circle>
-                  <path
-                    class="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  ></path>
-                </svg>
                 {{
                   testingSmtp
                     ? t("admin.settings.smtp.testing")
@@ -6241,6 +5879,7 @@
                   />
                 </div>
                 <button
+                  :aria-busy="sendingTestEmail"
                   type="button"
                   @click="sendTestEmail"
                   :disabled="
@@ -6248,26 +5887,6 @@
                   "
                   class="btn btn-secondary"
                 >
-                  <svg
-                    v-if="sendingTestEmail"
-                    class="h-4 w-4 animate-spin"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      class="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      stroke-width="4"
-                    ></circle>
-                    <path
-                      class="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    ></path>
-                  </svg>
                   {{
                     sendingTestEmail
                       ? t("admin.settings.testEmail.sending")
@@ -6455,30 +6074,11 @@
         <!-- Save Button -->
         <div v-show="activeTab !== 'backup'" class="flex justify-end">
           <button
+            :aria-busy="saving"
             type="submit"
             :disabled="saving || loadFailed"
             class="btn btn-primary"
           >
-            <svg
-              v-if="saving"
-              class="h-4 w-4 animate-spin"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"
-              ></circle>
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-              ></path>
-            </svg>
             {{
               saving
                 ? t("admin.settings.saving")

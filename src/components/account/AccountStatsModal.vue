@@ -52,21 +52,6 @@
               <span class="text-xs font-medium text-neutral-500 dark:text-neutral-400">{{
                 t('admin.accounts.stats.totalCost')
               }}</span>
-              <div class="rounded-lg bg-[#a3be8c]/12 p-1.5 dark:bg-[#a3be8c]/15">
-                <svg
-                  class="h-4 w-4 text-[#88c0d0]/80 dark:text-[#88c0d0]/80"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
             </div>
             <p class="text-2xl font-bold text-neutral-100 dark:text-white">
               ${{ formatCost(stats.summary.total_cost) }}
@@ -142,21 +127,6 @@
               <span class="text-xs font-medium text-neutral-500 dark:text-neutral-400">{{
                 t('admin.accounts.stats.avgDailyRequests')
               }}</span>
-              <div class="rounded-lg bg-[#b48ead]/12 p-1.5 dark:bg-[#b48ead]/12">
-                <svg
-                  class="h-4 w-4 text-[#b48ead]/80 dark:text-[#b48ead]"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"
-                  />
-                </svg>
-              </div>
             </div>
             <p class="text-2xl font-bold text-neutral-100 dark:text-white">
               {{ formatNumber(Math.round(stats.summary.avg_daily_requests)) }}
@@ -172,21 +142,6 @@
           <!-- Today Overview -->
           <div class="card p-4">
             <div class="mb-3 flex items-center gap-2">
-              <div class="rounded-lg bg-[#88c0d0]/12 p-1.5 dark:bg-[#88c0d0]/12">
-                <svg
-                  class="h-4 w-4 text-[#88c0d0]/80 dark:text-[#88c0d0]"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
               <span class="text-sm font-semibold text-neutral-100 dark:text-white">{{
                 t('admin.accounts.stats.todayOverview')
               }}</span>

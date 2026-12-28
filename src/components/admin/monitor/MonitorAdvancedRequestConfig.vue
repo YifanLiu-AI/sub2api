@@ -26,14 +26,13 @@
             @blur="commitHeaders"
           />
           <button
+            :aria-label="t('common.delete')"
             type="button"
             class="flex-none rounded p-1 text-neutral-400 hover:bg-[#bf616a] hover:text-red-400/70 dark:hover:bg-[#1a0a0a]/10 dark:hover:text-red-400"
             :title="t('common.delete')"
             @click="removeRow(i)"
           >
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <span aria-hidden="true" class="inline-block min-w-4 text-center leading-none">×</span>
           </button>
         </div>
         <button
@@ -41,9 +40,6 @@
           class="inline-flex items-center gap-1 rounded border border-dashed border-gray-300 px-2 py-1 text-xs text-neutral-500 hover:border-neutral-500 hover:text-neutral-200 dark:border-neutral-800/60 dark:text-neutral-400 dark:hover:border-neutral-500 dark:hover:text-neutral-300"
           @click="addRow"
         >
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-          </svg>
           {{ t('admin.channelMonitor.advanced.headerAddRow') }}
         </button>
       </div>

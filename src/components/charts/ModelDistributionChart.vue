@@ -122,6 +122,9 @@
             <template v-for="model in displayModelStats" :key="model.model">
               <tr
                 class="border-t border-gray-100 cursor-pointer transition-colors hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-neutral-900/40"
+                tabindex="0"
+                @keydown.enter.self.prevent="toggleBreakdown('model', model.model)"
+                @keydown.space.self.prevent="toggleBreakdown('model', model.model)"
                 @click="toggleBreakdown('model', model.model)"
               >
                 <td
@@ -129,8 +132,8 @@
                   :title="model.model"
                 >
                   <span class="inline-flex items-center gap-1">
-                    <svg v-if="expandedKey === `model-${model.model}`" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    <svg v-else class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    <span v-if="expandedKey === `model-${model.model}`" aria-hidden="true">−</span>
+                    <span v-else aria-hidden="true">+</span>
                     {{ model.model }}
                   </span>
                 </td>

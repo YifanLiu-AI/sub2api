@@ -42,7 +42,7 @@ describe('Budget planner', () => {
     await screen.get('#language').setValue('ja')
     expect(screen.text()).toContain('今月の予算')
     await screen.get('#language').setValue('zh')
-    expect(screen.text()).toContain('这个月还够用吗')
+    expect(screen.text()).toContain('月度预算试算')
     await screen.get('#through').setValue('30')
     expect(screen.get('#ended').text()).toBe('本月已结束')
     expect(screen.get('#estimate').text()).toBe('$12.00')
@@ -88,6 +88,48 @@ describe('Budget planner', () => {
     await flushPromises()
     expect(screen.find('.pager').exists()).toBe(false)
     expect(screen.get('#spent').text()).toBe('$12.00')
+  })
+
+  it('reports the entire invalid budget instead of truncating it, with linked feedback', async () => {
+    const screen = setup()
+    const input = screen.get('#limit')
+    expect(input.attributes('maxlength')).toBeUndefined()
+    await input.setValue('123456789012.123456789')
+    expect(input.attributes('aria-invalid')).toBe('true')
+    expect(input.attributes('aria-describedby')).toBe(screen.get('[role=alert]').attributes('id'))
+    expect(screen.find('#spent').exists()).toBe(false)
+    await input.setValue('123456789012.12345678')
+    expect(input.attributes('aria-describedby')).toBeUndefined()
+    expect(screen.get('#left').text()).toBe('$123456789000.12345678')
+  })
+
+  it('keeps the sample CSV downloadable after a user imports another bill', async () => {
+    const screen = setup()
+    const download = screen.get('a[download="usage.csv"]')
+    const sample = download.attributes('href')
+    expect(decodeURIComponent(sample)).toContain('date,model,requests,cost')
+    await fixture(screen, start + '2025-11-23,MyResearchModel,50,0.001')
+    expect(download.attributes('href')).toBe(sample)
+    expect(screen.get('#models').text()).toContain('MyResearchModel')
+    expect(screen.get('#spent').text()).toBe('$0.001')
+  })
+
+  it('ignores a delayed import if the sample has already been restored', async () => {
+    const screen = setup()
+    let complete!: (value: ArrayBufferLike) => void
+    const pending = new Promise<ArrayBufferLike>(resolve => { complete = resolve })
+    const input = screen.get('#csv')
+    Object.defineProperty(input.element, 'files', {
+      configurable: true, value: [{ name: 'old.csv', size: 50, arrayBuffer: () => pending }]
+    })
+    await input.trigger('change')
+    expect(screen.get('.actions').attributes('aria-busy')).toBe('true')
+    await screen.get('#restore').trigger('click')
+    complete(new TextEncoder().encode(start + '2025-04-02,alpha,1,0.10').buffer)
+    await flushPromises()
+    expect(screen.get('.actions').attributes('aria-busy')).toBe('false')
+    expect(screen.get('#spent').text()).toBe('$12.00')
+    expect(screen.get('.source').text()).not.toContain('old.csv')
   })
 
   it('links to the standalone file with just the interface language', () => {

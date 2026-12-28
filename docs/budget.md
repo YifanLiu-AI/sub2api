@@ -4,7 +4,7 @@
 
 课程项目这个月有 20 美元，照现在的速度够用到月底吗？从 CCF 首页页脚或[用量记录](../src/views/user/UsageView.vue)打开试算页，也可以直接在桌面浏览器打开 `public/Budget.html`。页面支持中文、英文和日文。
 
-![预算示例](demos/budget.png)
+[示例账单](../examples/usage.csv) · [预算试算](../public/Budget.html#zh)
 
 ## 先试一份样例
 
@@ -33,4 +33,4 @@ pnpm budget:check
 pnpm test:ui
 ```
 
-[English preview](demos/budget-en.png) · [日本語の画面](demos/budget-ja.png)
+[English](../public/Budget.html#en) · [日本語](../public/Budget.html#ja)

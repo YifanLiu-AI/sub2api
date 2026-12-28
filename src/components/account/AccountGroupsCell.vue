@@ -44,12 +44,11 @@
               {{ t('admin.accounts.groupCountTotal', { count: groups.length }) }}
             </span>
             <button
+              :aria-label="t('common.close')"
               @click="showPopover = false"
               class="rounded p-0.5 text-neutral-400 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-neutral-900 dark:hover:text-neutral-400"
             >
-              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <span aria-hidden="true" class="inline-block min-w-4 text-center leading-none">×</span>
             </button>
           </div>
           <div class="flex flex-wrap gap-1.5 max-h-64 overflow-y-auto">

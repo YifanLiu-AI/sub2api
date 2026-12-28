@@ -12,9 +12,6 @@
         class="rounded-lg border border-[#b48ead]/20 bg-[#b48ead] p-3 dark:border-[#b48ead]/25 dark:bg-[#b48ead]/12"
       >
         <div class="flex items-center gap-2 text-sm font-medium text-[#b48ead]/80 dark:text-[#b48ead]">
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
           {{ t('payment.admin.refundRequestInfo') }}
         </div>
         <div v-if="order?.refund_requested_at" class="mt-2 flex justify-between text-sm">

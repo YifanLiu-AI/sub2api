@@ -3,29 +3,14 @@
     <div class="w-full max-w-md space-y-6">
       <!-- Loading -->
       <div v-if="loading" class="flex items-center justify-center py-20">
-        <div class="h-8 w-8 animate-spin rounded-full border-4 border-neutral-600/60 border-t-transparent"></div>
+        <span role="status">{{ t('common.loading') }}</span>
       </div>
       <template v-else>
-        <!-- Status Icon -->
-        <div class="text-center">
-          <div v-if="isSuccess"
-            class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#a3be8c]/12 dark:bg-[#a3be8c]/12">
-            <svg class="h-10 w-10 text-[#a3be8c]/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-              stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <div v-else-if="isPending"
-            class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#ebcb8b]/12 dark:bg-[#ebcb8b]/12">
-            <div class="h-10 w-10 animate-spin rounded-full border-4 border-[#ebcb8b]/20 border-t-transparent"></div>
-          </div>
-          <div v-else
-            class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#bf616a]/12 dark:bg-[#bf616a]/12">
-            <svg class="h-10 w-10 text-[#bf616a]/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </div>
-          <h2 class="mt-4 text-2xl font-bold text-neutral-100 dark:text-white">
+        <div class="text-center" role="status">
+          <h2 class="text-2xl font-semibold">
+            <span v-if="isSuccess" aria-hidden="true">✓</span>
+            <span v-else-if="isPending" aria-hidden="true">…</span>
+            <span v-else aria-hidden="true">×</span>
             {{ statusTitle }}
           </h2>
           <p v-if="isPending" class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">

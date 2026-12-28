@@ -2,14 +2,9 @@
 
 **Campus · Care · Future** 是学生为校园项目设计的 Sub2API 前端。你可以在仪表盘里看一周的 AI 用量，比较不同模型的花费，再从趋势图回到某一天的记录，查清是哪几次请求带来了变化。
 
-[![前端检查](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml/badge.svg)](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml)
-[![Vue 3](https://img.shields.io/badge/Vue-3-40785b)](src/views/HomeView.vue)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-316798)](tsconfig.json)
-[![pnpm](https://img.shields.io/badge/pnpm-10.33.0-995606)](pnpm-lock.yaml)
+[`前端检查`](https://github.com/YifanLiu-AI/sub2api/actions/workflows/frontend.yml)  [`Vue 3`](src/views/HomeView.vue)  [`TypeScript`](tsconfig.json)  [`pnpm`](pnpm-lock.yaml)
 
 [English](README.md) · 简体中文 · [日本語](README_JA.md)
-
-[![CCF 校园首页，蓝绿渐变标题与深色背景](assets/screens/after-home.png)](src/views/HomeView.vue)
 
 [页面导航](#页面导航) · [在本机运行](#在本机运行) · [改版前后](#改版前后) · [产品需求](docs/PRD.md)
 
@@ -39,7 +34,7 @@ pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev --host 127.0.0.1
 ```
 
-打开 Vite 打印的本机地址，进入 `/home`。默认地址为 [127.0.0.1:3000/home](http://127.0.0.1:3000/home)。没有自定义首页时会显示 CCF 的校园界面。工作区和实时图表需要已连接的站点。只想检查前端时，可以对照下面的截图，用 `pnpm test:ui` 在本地检查校园首页、模型图表、分页和预算工具。
+打开 Vite 打印的本机地址，进入 `/home`。默认地址为 [127.0.0.1:3000/home](http://127.0.0.1:3000/home)。没有自定义首页时会显示 CCF 的校园界面。工作区和实时图表需要已连接的站点。只想检查前端时，可以用 `pnpm test:ui` 在本地检查校园首页、模型图表、分页和预算工具。
 
 ```bash
 pnpm test:ui
@@ -51,16 +46,9 @@ pnpm preview --host 127.0.0.1
 
 ## 改版前后
 
-CCF 沿用原有的页面布局。首页用 Space Grotesk 排出蓝绿渐变标题，细网格铺在深色背景上。页头、侧栏、卡片和表格使用磨砂玻璃效果，图表和数字仍放在熟悉的位置。
+首页默认跟随系统明暗设置，保留手动选择。服务列表和 Python 样例在桌面并排，在手机上依次显示。原设计中的四个数字已标成示例，实际用量从仪表盘查看。
 
-| 仪表盘 | 用量记录 |
-| --- | --- |
-| [![CCF 仪表盘](assets/screens/after-dashboard.png)](assets/screens/before-dashboard.png) | [![CCF 用量明细](assets/screens/after-usage.png)](assets/screens/before-usage.png) |
-| [改版前](assets/screens/before-dashboard.png) · [改版后](assets/screens/after-dashboard.png) | [改版前](assets/screens/before-usage.png) · [改版后](assets/screens/after-usage.png) |
-
-[首页与渠道状态对照](docs/campus-ui.md) · [全局样式](src/style.css) · [页面布局](src/components/layout/) · [图表组件](src/components/charts/)
-
-截图来自原校园界面改版。默认首页的指标为固定展示文案，查看自己项目的实际用量请进入仪表盘。
+[页面检查](docs/campus-ui.md) · [共享样式](src/style.css) · [布局](src/components/layout/) · [图表](src/components/charts/)
 
 ## 需要估算这个月的预算时
 

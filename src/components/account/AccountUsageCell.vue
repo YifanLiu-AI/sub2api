@@ -77,25 +77,13 @@
             {{ t('admin.accounts.usageWindow.passiveSampled') }}
           </span>
           <button
+            :aria-busy="activeQueryLoading"
             type="button"
             class="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-medium text-[#81a1c1]/80 hover:bg-[#81a1c1] dark:text-[#81a1c1] dark:hover:bg-[#81a1c1]/15 transition-colors"
             :disabled="activeQueryLoading"
             @click="loadActiveUsage"
           >
-            <svg
-              class="h-2.5 w-2.5"
-              :class="{ 'animate-spin': activeQueryLoading }"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-              />
-            </svg>
+            <span aria-hidden="true">{{ activeQueryLoading ? '…' : '↻' }}</span>
             {{ t('admin.accounts.usageWindow.activeQuery') }}
           </button>
         </div>
@@ -128,25 +116,13 @@
         />
         <div class="flex items-center gap-1.5 mt-0.5">
           <button
+            :aria-busy="activeQueryLoading"
             type="button"
             class="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-medium text-[#81a1c1]/80 hover:bg-[#81a1c1] dark:text-[#81a1c1] dark:hover:bg-[#81a1c1]/15 transition-colors"
             :disabled="activeQueryLoading"
             @click="loadActiveUsage"
           >
-            <svg
-              class="h-2.5 w-2.5"
-              :class="{ 'animate-spin': activeQueryLoading }"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-              />
-            </svg>
+            <span aria-hidden="true">{{ activeQueryLoading ? '…' : '↻' }}</span>
             {{ t('admin.accounts.usageWindow.activeQuery') }}
           </button>
         </div>
@@ -180,22 +156,13 @@
         </span>
         <!-- 不合格账户警告图标 -->
         <span
+          tabindex="0"
           v-if="hasIneligibleTiers"
           class="group relative cursor-help"
         >
-          <svg
-            class="h-3.5 w-3.5 text-[#bf616a]/80"
-            fill="currentColor"
-            viewBox="0 0 20 20"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-              clip-rule="evenodd"
-            />
-          </svg>
+          <span aria-hidden="true" class="inline-block min-w-4 cursor-help text-center font-semibold text-red-700 dark:text-red-300">!</span>
           <span
-            class="pointer-events-none absolute left-0 top-full z-50 mt-1 w-80 whitespace-normal break-words rounded bg-neutral-900 px-3 py-2 text-xs leading-relaxed text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 dark:bg-[#252525]"
+            class="pointer-events-none absolute left-0 top-full z-50 mt-1 w-80 whitespace-normal break-words rounded bg-neutral-900 px-3 py-2 text-xs leading-relaxed text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 dark:bg-[#252525]"
           >
             {{ t('admin.accounts.ineligibleWarning') }}
           </span>
@@ -323,21 +290,12 @@
         </span>
         <!-- Help icon -->
         <span
+          tabindex="0"
           class="group relative cursor-help"
         >
-          <svg
-            class="h-3.5 w-3.5 text-neutral-400 hover:text-gray-600 dark:text-neutral-500 dark:hover:text-neutral-400"
-            fill="currentColor"
-            viewBox="0 0 20 20"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
-              clip-rule="evenodd"
-            />
-          </svg>
+          <span aria-hidden="true" class="inline-block min-w-4 cursor-help text-center font-semibold text-neutral-600 dark:text-neutral-300">?</span>
           <span
-            class="pointer-events-none absolute left-0 top-full z-50 mt-1 w-80 whitespace-normal break-words rounded bg-neutral-900 px-3 py-2 text-xs leading-relaxed text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 dark:bg-[#252525]"
+            class="pointer-events-none absolute left-0 top-full z-50 mt-1 w-80 whitespace-normal break-words rounded bg-neutral-900 px-3 py-2 text-xs leading-relaxed text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 dark:bg-[#252525]"
           >
             <div class="font-semibold mb-1">{{ t('admin.accounts.gemini.quotaPolicy.title') }}</div>
             <div class="mb-2 text-neutral-400">{{ t('admin.accounts.gemini.quotaPolicy.note') }}</div>
